@@ -16,9 +16,9 @@ public class SettlInstMode extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> STANDING_INSTRUCTIONS_PROVIDED;
-      case '4' -> SPECIFIC_ORDER_FOR_A_SINGLE_ACCOUNT;
-      case '5' -> REQUEST_REJECT;
+      case 49 -> STANDING_INSTRUCTIONS_PROVIDED;
+      case 52 -> SPECIFIC_ORDER_FOR_A_SINGLE_ACCOUNT;
+      case 53 -> REQUEST_REJECT;
       default -> throw new RuntimeException("value");
     };
   }

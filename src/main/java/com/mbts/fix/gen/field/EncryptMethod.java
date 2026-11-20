@@ -20,13 +20,13 @@ public class EncryptMethod extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NONE;
-      case '1' -> PKCS;
-      case '2' -> DES;
-      case '3' -> PKCS_DES;
-      case '4' -> PGP_DES;
-      case '5' -> PGP_DES_MD5;
-      case '6' -> PEM_DES_MD5;
+      case 48 -> NONE;
+      case 49 -> PKCS;
+      case 50 -> DES;
+      case 51 -> PKCS_DES;
+      case 52 -> PGP_DES;
+      case 53 -> PGP_DES_MD5;
+      case 54 -> PEM_DES_MD5;
       default -> throw new RuntimeException("value");
     };
   }

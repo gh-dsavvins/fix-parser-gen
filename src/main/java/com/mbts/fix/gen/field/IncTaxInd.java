@@ -15,8 +15,8 @@ public class IncTaxInd extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> NET;
-      case '2' -> GROSS;
+      case 49 -> NET;
+      case 50 -> GROSS;
       default -> throw new RuntimeException("value");
     };
   }

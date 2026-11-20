@@ -418,7 +418,7 @@ public class SecurityTypes extends AbstractMessage {
         break;
       case '7':
         fldBeg++;
-        if(bytes[fldBeg] == '6' && bytes[fldBeg++] == '2' && bytes[++fldBeg] == '=') {
+        if(bytes[fldBeg] == '6' && bytes[++fldBeg] == '2' && bytes[++fldBeg] == '=') {
           return securityTypesGroup.map(762, beg); //762
         }
         break;
@@ -475,6 +475,6 @@ public class SecurityTypes extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

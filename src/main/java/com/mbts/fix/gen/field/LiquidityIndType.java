@@ -17,10 +17,10 @@ public class LiquidityIndType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> _5DAY_MOVING_AVERAGE;
-      case '2' -> _20_DAY_MOVING_AVERAGE;
-      case '3' -> NORMAL_MARKET_SIZE;
-      case '4' -> OTHER;
+      case 49 -> _5DAY_MOVING_AVERAGE;
+      case 50 -> _20_DAY_MOVING_AVERAGE;
+      case 51 -> NORMAL_MARKET_SIZE;
+      case 52 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

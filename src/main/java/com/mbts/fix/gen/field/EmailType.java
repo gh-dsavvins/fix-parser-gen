@@ -16,9 +16,9 @@ public class EmailType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NEW;
-      case '1' -> REPLY;
-      case '2' -> ADMIN_REPLY;
+      case 48 -> NEW;
+      case 49 -> REPLY;
+      case 50 -> ADMIN_REPLY;
       default -> throw new RuntimeException("value");
     };
   }

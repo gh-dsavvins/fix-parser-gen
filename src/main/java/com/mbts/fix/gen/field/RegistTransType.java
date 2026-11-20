@@ -16,9 +16,9 @@ public class RegistTransType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NEW;
-      case '1' -> REPLACE;
-      case '2' -> CANCEL;
+      case 48 -> NEW;
+      case 49 -> REPLACE;
+      case 50 -> CANCEL;
       default -> throw new RuntimeException("value");
     };
   }

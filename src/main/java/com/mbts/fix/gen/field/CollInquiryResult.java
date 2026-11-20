@@ -24,19 +24,19 @@ public class CollInquiryResult extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SUCCESSFUL;
-      case '1' -> INVALID_OR_UNKNOWN_INSTRUMENT;
-      case '2' -> INVALID_OR_UNKNOWN_COLLATERAL_TYPE;
-      case '3' -> INVALID_PARTIES;
-      case '4' -> INVALID_TRANSPORT_TYPE_REQUESTED;
-      case '5' -> INVALID_DESTINATION_REQUESTED;
-      case '6' -> NO_COLLATERAL_FOUND_FOR_THE_TRADE_SPECIFIED;
-      case '7' -> NO_COLLATERAL_FOUND_FOR_THE_ORDER_SPECIFIED;
-      case '8' -> COLLATERAL_INQUIRY_TYPE_NOT_SUPPORTED;
-      case '9' -> 
+      case 48 -> SUCCESSFUL;
+      case 49 -> INVALID_OR_UNKNOWN_INSTRUMENT;
+      case 50 -> INVALID_OR_UNKNOWN_COLLATERAL_TYPE;
+      case 51 -> INVALID_PARTIES;
+      case 52 -> INVALID_TRANSPORT_TYPE_REQUESTED;
+      case 53 -> INVALID_DESTINATION_REQUESTED;
+      case 54 -> NO_COLLATERAL_FOUND_FOR_THE_TRADE_SPECIFIED;
+      case 55 -> NO_COLLATERAL_FOUND_FOR_THE_ORDER_SPECIFIED;
+      case 56 -> COLLATERAL_INQUIRY_TYPE_NOT_SUPPORTED;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> UNAUTHORIZED_FOR_COLLATERAL_INQUIRY;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

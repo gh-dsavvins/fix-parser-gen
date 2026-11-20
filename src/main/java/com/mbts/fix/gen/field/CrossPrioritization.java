@@ -16,9 +16,9 @@ public class CrossPrioritization extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NONE;
-      case '1' -> BUY_SIDE_IS_PRIORITIZED;
-      case '2' -> SELL_SIDE_IS_PRIORITIZED;
+      case 48 -> NONE;
+      case 49 -> BUY_SIDE_IS_PRIORITIZED;
+      case 50 -> SELL_SIDE_IS_PRIORITIZED;
       default -> throw new RuntimeException("value");
     };
   }

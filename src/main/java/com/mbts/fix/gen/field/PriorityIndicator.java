@@ -15,8 +15,8 @@ public class PriorityIndicator extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PRIORITY_UNCHANGED;
-      case '1' -> LOST_PRIORITY_AS_RESULT_OF_ORDER_CHANGE;
+      case 48 -> PRIORITY_UNCHANGED;
+      case 49 -> LOST_PRIORITY_AS_RESULT_OF_ORDER_CHANGE;
       default -> throw new RuntimeException("value");
     };
   }

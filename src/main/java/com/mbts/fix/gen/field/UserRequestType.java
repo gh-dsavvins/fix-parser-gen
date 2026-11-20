@@ -17,10 +17,10 @@ public class UserRequestType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> LOGONUSER;
-      case '2' -> LOGOFFUSER;
-      case '3' -> CHANGEPASSWORDFORUSER;
-      case '4' -> REQUEST_INDIVIDUAL_USER_STATUS;
+      case 49 -> LOGONUSER;
+      case 50 -> LOGOFFUSER;
+      case 51 -> CHANGEPASSWORDFORUSER;
+      case 52 -> REQUEST_INDIVIDUAL_USER_STATUS;
       default -> throw new RuntimeException("value");
     };
   }

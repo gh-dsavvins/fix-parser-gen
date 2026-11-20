@@ -350,6 +350,6 @@ public class ResendRequest extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

@@ -30,23 +30,23 @@ public class ExecType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NEW;
-      case '3' -> DONE_FOR_DAY;
-      case '4' -> CANCELED;
-      case '5' -> REPLACE;
-      case '6' -> PENDING_CANCEL;
-      case '7' -> STOPPED;
-      case '8' -> REJECTED;
-      case '9' -> SUSPENDED;
-      case 'A' -> PENDING_NEW;
-      case 'B' -> CALCULATED;
-      case 'C' -> EXPIRED;
-      case 'D' -> RESTATED;
-      case 'E' -> PENDING_REPLACE;
-      case 'F' -> TRADE;
-      case 'G' -> TRADE_CORRECT;
-      case 'H' -> TRADE_CANCEL;
-      case 'I' -> ORDER_STATUS;
+      case 48 -> NEW;
+      case 51 -> DONE_FOR_DAY;
+      case 52 -> CANCELED;
+      case 53 -> REPLACE;
+      case 54 -> PENDING_CANCEL;
+      case 55 -> STOPPED;
+      case 56 -> REJECTED;
+      case 57 -> SUSPENDED;
+      case 65 -> PENDING_NEW;
+      case 66 -> CALCULATED;
+      case 67 -> EXPIRED;
+      case 68 -> RESTATED;
+      case 69 -> PENDING_REPLACE;
+      case 70 -> TRADE;
+      case 71 -> TRADE_CORRECT;
+      case 72 -> TRADE_CANCEL;
+      case 73 -> ORDER_STATUS;
       default -> throw new RuntimeException("value");
     };
   }

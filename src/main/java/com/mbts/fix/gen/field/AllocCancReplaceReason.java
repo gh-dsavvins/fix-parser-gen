@@ -16,9 +16,9 @@ public class AllocCancReplaceReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ORIGINAL_DETAILS_INCOMPLETE_INCORRECT;
-      case '2' -> CHANGE_IN_UNDERLYING_ORDER_DETAILS;
-      case '9' -> OTHER;
+      case 49 -> ORIGINAL_DETAILS_INCOMPLETE_INCORRECT;
+      case 50 -> CHANGE_IN_UNDERLYING_ORDER_DETAILS;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

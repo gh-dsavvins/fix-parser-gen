@@ -361,6 +361,6 @@ public class Logout extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

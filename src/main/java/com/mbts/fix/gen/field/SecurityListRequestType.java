@@ -18,11 +18,11 @@ public class SecurityListRequestType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SYMBOL;
-      case '1' -> SECURITYTYPE_AND_OR_CFICODE;
-      case '2' -> PRODUCT;
-      case '3' -> TRADINGSESSIONID;
-      case '4' -> ALL_SECURITIES;
+      case 48 -> SYMBOL;
+      case 49 -> SECURITYTYPE_AND_OR_CFICODE;
+      case 50 -> PRODUCT;
+      case 51 -> TRADINGSESSIONID;
+      case 52 -> ALL_SECURITIES;
       default -> throw new RuntimeException("value");
     };
   }

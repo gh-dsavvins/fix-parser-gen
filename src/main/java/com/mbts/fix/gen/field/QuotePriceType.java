@@ -23,20 +23,20 @@ public class QuotePriceType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> PERCENT;
-        case '0' -> YIELD;
+        case 48 -> YIELD;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> PER_SHARE;
-      case '3' -> FIXED_AMOUNT;
-      case '4' -> DISCOUNT_PERCENTAGE_POINTS_BELOW_PAR;
-      case '5' -> PREMIUM_PERCENTAGE_POINTS_OVER_PAR;
-      case '6' -> BASIS_POINTS_RELATIVE_TO_BENCHMARK;
-      case '7' -> TED_PRICE;
-      case '8' -> TED_YIELD;
-      case '9' -> YIELD_SPREAD;
+      case 50 -> PER_SHARE;
+      case 51 -> FIXED_AMOUNT;
+      case 52 -> DISCOUNT_PERCENTAGE_POINTS_BELOW_PAR;
+      case 53 -> PREMIUM_PERCENTAGE_POINTS_OVER_PAR;
+      case 54 -> BASIS_POINTS_RELATIVE_TO_BENCHMARK;
+      case 55 -> TED_PRICE;
+      case 56 -> TED_YIELD;
+      case 57 -> YIELD_SPREAD;
       default -> throw new RuntimeException("value");
     };
   }

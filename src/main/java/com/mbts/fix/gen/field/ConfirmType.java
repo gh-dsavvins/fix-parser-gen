@@ -16,9 +16,9 @@ public class ConfirmType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> STATUS;
-      case '2' -> CONFIRMATION;
-      case '3' -> CONFIRMATION_REQUEST_REJECTED;
+      case 49 -> STATUS;
+      case 50 -> CONFIRMATION;
+      case 51 -> CONFIRMATION_REQUEST_REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

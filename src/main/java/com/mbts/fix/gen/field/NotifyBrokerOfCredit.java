@@ -15,8 +15,8 @@ public class NotifyBrokerOfCredit extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'N' -> NO;
-      case 'Y' -> YES;
+      case 78 -> NO;
+      case 89 -> YES;
       default -> throw new RuntimeException("value");
     };
   }

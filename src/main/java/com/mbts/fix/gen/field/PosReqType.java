@@ -17,10 +17,10 @@ public class PosReqType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> POSITIONS;
-      case '1' -> TRADES;
-      case '2' -> EXERCISES;
-      case '3' -> ASSIGNMENTS;
+      case 48 -> POSITIONS;
+      case 49 -> TRADES;
+      case 50 -> EXERCISES;
+      case 51 -> ASSIGNMENTS;
       default -> throw new RuntimeException("value");
     };
   }

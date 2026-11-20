@@ -24,21 +24,21 @@ public class PriceType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> PERCENTAGE;
-        case '0' -> FIXED_CABINET_TRADE_PRICE;
-        case '1' -> VARIABLE_CABINET_TRADE_PRICE;
+        case 48 -> FIXED_CABINET_TRADE_PRICE;
+        case 49 -> VARIABLE_CABINET_TRADE_PRICE;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> PER_UNIT;
-      case '3' -> FIXED_AMOUNT;
-      case '4' -> DISCOUNT_PERCENTAGE_POINTS_BELOW_PAR;
-      case '5' -> PREMIUM_PERCENTAGE_POINTS_OVER_PAR;
-      case '6' -> SPREAD;
-      case '7' -> TED_PRICE;
-      case '8' -> TED_YIELD;
-      case '9' -> YIELD;
+      case 50 -> PER_UNIT;
+      case 51 -> FIXED_AMOUNT;
+      case 52 -> DISCOUNT_PERCENTAGE_POINTS_BELOW_PAR;
+      case 53 -> PREMIUM_PERCENTAGE_POINTS_OVER_PAR;
+      case 54 -> SPREAD;
+      case 55 -> TED_PRICE;
+      case 56 -> TED_YIELD;
+      case 57 -> YIELD;
       default -> throw new RuntimeException("value");
     };
   }

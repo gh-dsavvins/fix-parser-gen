@@ -412,6 +412,6 @@ public class ConfirmationAck extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

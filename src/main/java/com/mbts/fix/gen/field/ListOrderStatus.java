@@ -20,13 +20,13 @@ public class ListOrderStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> INBIDDINGPROCESS;
-      case '2' -> RECEIVEDFOREXECUTION;
-      case '3' -> EXECUTING;
-      case '4' -> CANCELING;
-      case '5' -> ALERT;
-      case '6' -> ALL_DONE;
-      case '7' -> REJECT;
+      case 49 -> INBIDDINGPROCESS;
+      case 50 -> RECEIVEDFOREXECUTION;
+      case 51 -> EXECUTING;
+      case 52 -> CANCELING;
+      case 53 -> ALERT;
+      case 54 -> ALL_DONE;
+      case 55 -> REJECT;
       default -> throw new RuntimeException("value");
     };
   }

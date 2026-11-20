@@ -16,9 +16,9 @@ public class CashMargin extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> CASH;
-      case '2' -> MARGIN_OPEN;
-      case '3' -> MARGIN_CLOSE;
+      case 49 -> CASH;
+      case 50 -> MARGIN_OPEN;
+      case 51 -> MARGIN_CLOSE;
       default -> throw new RuntimeException("value");
     };
   }

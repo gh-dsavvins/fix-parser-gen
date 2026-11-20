@@ -2490,6 +2490,6 @@ public class NewOrderMultileg extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

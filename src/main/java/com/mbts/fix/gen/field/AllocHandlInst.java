@@ -16,9 +16,9 @@ public class AllocHandlInst extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> MATCH;
-      case '2' -> FORWARD;
-      case '3' -> FORWARD_AND_MATCH;
+      case 49 -> MATCH;
+      case 50 -> FORWARD;
+      case 51 -> FORWARD_AND_MATCH;
       default -> throw new RuntimeException("value");
     };
   }

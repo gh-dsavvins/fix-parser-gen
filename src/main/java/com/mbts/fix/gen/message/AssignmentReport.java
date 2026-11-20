@@ -1773,6 +1773,6 @@ public class AssignmentReport extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

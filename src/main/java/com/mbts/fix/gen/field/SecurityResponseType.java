@@ -17,10 +17,10 @@ public class SecurityResponseType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ACCEPT_SECURITY_PROPOSAL_AS_IS;
-      case '2' -> ACCEPT_SECURITY_PROPOSAL_WITH_REVISIONS_AS_INDICATED_IN_THE_MESSAGE;
-      case '5' -> REJECT_SECURITY_PROPOSAL;
-      case '6' -> CAN_NOT_MATCH_SELECTION_CRITERIA;
+      case 49 -> ACCEPT_SECURITY_PROPOSAL_AS_IS;
+      case 50 -> ACCEPT_SECURITY_PROPOSAL_WITH_REVISIONS_AS_INDICATED_IN_THE_MESSAGE;
+      case 53 -> REJECT_SECURITY_PROPOSAL;
+      case 54 -> CAN_NOT_MATCH_SELECTION_CRITERIA;
       default -> throw new RuntimeException("value");
     };
   }

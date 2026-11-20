@@ -20,13 +20,13 @@ public class ProcessCode extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> REGULAR;
-      case '1' -> SOFT_DOLLAR;
-      case '2' -> STEP_IN;
-      case '3' -> STEP_OUT;
-      case '4' -> SOFT_DOLLAR_STEP_IN;
-      case '5' -> SOFT_DOLLAR_STEP_OUT;
-      case '6' -> PLAN_SPONSOR;
+      case 48 -> REGULAR;
+      case 49 -> SOFT_DOLLAR;
+      case 50 -> STEP_IN;
+      case 51 -> STEP_OUT;
+      case 52 -> SOFT_DOLLAR_STEP_IN;
+      case 53 -> SOFT_DOLLAR_STEP_OUT;
+      case 54 -> PLAN_SPONSOR;
       default -> throw new RuntimeException("value");
     };
   }

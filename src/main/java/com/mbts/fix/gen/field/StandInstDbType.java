@@ -18,11 +18,11 @@ public class StandInstDbType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> OTHER;
-      case '1' -> DTC_SID;
-      case '2' -> THOMSON_ALERT;
-      case '3' -> A_GLOBAL_CUSTODIAN;
-      case '4' -> ACCOUNTNET;
+      case 48 -> OTHER;
+      case 49 -> DTC_SID;
+      case 50 -> THOMSON_ALERT;
+      case 51 -> A_GLOBAL_CUSTODIAN;
+      case 52 -> ACCOUNTNET;
       default -> throw new RuntimeException("value");
     };
   }

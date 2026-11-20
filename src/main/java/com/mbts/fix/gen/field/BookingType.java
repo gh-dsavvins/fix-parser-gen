@@ -16,9 +16,9 @@ public class BookingType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> REGULAR_BOOKING;
-      case '1' -> CFD;
-      case '2' -> TOTAL_RETURN_SWAP;
+      case 48 -> REGULAR_BOOKING;
+      case 49 -> CFD;
+      case 50 -> TOTAL_RETURN_SWAP;
       default -> throw new RuntimeException("value");
     };
   }

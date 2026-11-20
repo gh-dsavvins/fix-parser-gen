@@ -21,18 +21,18 @@ public class PosAmtType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'C' -> 
+      case 67 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> CASH_AMOUNT;
-        case 'R' -> CASH_RESIDUAL_AMOUNT;
+        case 65 -> CASH_AMOUNT;
+        case 82 -> CASH_RESIDUAL_AMOUNT;
         default -> throw new RuntimeException("value");
       };
-      case 'F' -> FINAL_MARK_TO_MARKET_AMOUNT;
-      case 'I' -> INCREMENTAL_MARK_TO_MARKET_AMOUNT;
-      case 'P' -> PREMIUM_AMOUNT;
-      case 'S' -> START_OF_DAY_MARK_TO_MARKET_AMOUNT;
-      case 'T' -> TRADE_VARIATION_AMOUNT;
-      case 'V' -> VALUE_ADJUSTED_AMOUNT;
+      case 70 -> FINAL_MARK_TO_MARKET_AMOUNT;
+      case 73 -> INCREMENTAL_MARK_TO_MARKET_AMOUNT;
+      case 80 -> PREMIUM_AMOUNT;
+      case 83 -> START_OF_DAY_MARK_TO_MARKET_AMOUNT;
+      case 84 -> TRADE_VARIATION_AMOUNT;
+      case 86 -> VALUE_ADJUSTED_AMOUNT;
       default -> throw new RuntimeException("value");
     };
   }

@@ -19,12 +19,12 @@ public class PosReqResult extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> VALID_REQUEST;
-      case '1' -> INVALID_OR_UNSUPPORTED_REQUEST;
-      case '2' -> NO_POSITIONS_FOUND_THAT_MATCH_CRITERIA;
-      case '3' -> NOT_AUTHORIZED_TO_REQUEST_POSITIONS;
-      case '4' -> REQUEST_FOR_POSITION_NOT_SUPPORTED;
-      case '9' -> OTHER;
+      case 48 -> VALID_REQUEST;
+      case 49 -> INVALID_OR_UNSUPPORTED_REQUEST;
+      case 50 -> NO_POSITIONS_FOUND_THAT_MATCH_CRITERIA;
+      case 51 -> NOT_AUTHORIZED_TO_REQUEST_POSITIONS;
+      case 52 -> REQUEST_FOR_POSITION_NOT_SUPPORTED;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

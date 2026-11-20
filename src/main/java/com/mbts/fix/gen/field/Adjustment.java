@@ -16,9 +16,9 @@ public class Adjustment extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> CANCEL;
-      case '2' -> ERROR;
-      case '3' -> CORRECTION;
+      case 49 -> CANCEL;
+      case 50 -> ERROR;
+      case 51 -> CORRECTION;
       default -> throw new RuntimeException("value");
     };
   }

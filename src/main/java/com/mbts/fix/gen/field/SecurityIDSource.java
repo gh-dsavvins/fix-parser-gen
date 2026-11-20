@@ -32,25 +32,25 @@ public class SecurityIDSource extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> CUSIP;
-      case '2' -> SEDOL;
-      case '3' -> QUIK;
-      case '4' -> ISIN_NUMBER;
-      case '5' -> RIC_CODE;
-      case '6' -> ISO_CURRENCY_CODE;
-      case '7' -> ISO_COUNTRY_CODE;
-      case '8' -> EXCHANGE_SYMBOL;
-      case '9' -> CONSOLIDATED_TAPE_ASSOCIATION;
-      case 'A' -> BLOOMBERG_SYMBOL;
-      case 'B' -> WERTPAPIER;
-      case 'C' -> DUTCH;
-      case 'D' -> VALOREN;
-      case 'E' -> SICOVAM;
-      case 'F' -> BELGIAN;
-      case 'G' -> COMMON;
-      case 'H' -> CLEARING_HOUSE;
-      case 'I' -> ISDA_FPML_PRODUCT_SPECIFICATION;
-      case 'J' -> OPTIONS_PRICE_REPORTING_AUTHORITY;
+      case 49 -> CUSIP;
+      case 50 -> SEDOL;
+      case 51 -> QUIK;
+      case 52 -> ISIN_NUMBER;
+      case 53 -> RIC_CODE;
+      case 54 -> ISO_CURRENCY_CODE;
+      case 55 -> ISO_COUNTRY_CODE;
+      case 56 -> EXCHANGE_SYMBOL;
+      case 57 -> CONSOLIDATED_TAPE_ASSOCIATION;
+      case 65 -> BLOOMBERG_SYMBOL;
+      case 66 -> WERTPAPIER;
+      case 67 -> DUTCH;
+      case 68 -> VALOREN;
+      case 69 -> SICOVAM;
+      case 70 -> BELGIAN;
+      case 71 -> COMMON;
+      case 72 -> CLEARING_HOUSE;
+      case 73 -> ISDA_FPML_PRODUCT_SPECIFICATION;
+      case 74 -> OPTIONS_PRICE_REPORTING_AUTHORITY;
       default -> throw new RuntimeException("value");
     };
   }

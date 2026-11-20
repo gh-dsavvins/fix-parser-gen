@@ -25,24 +25,24 @@ public class ExecRestatementReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> GT_CORPORATE_ACTION;
-      case '1' -> 
+      case 48 -> GT_CORPORATE_ACTION;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> GT_RENEWAL;
-        case '0' -> WAREHOUSE_RECAP;
+        case 48 -> WAREHOUSE_RECAP;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> VERBAL_CHANGE;
-      case '3' -> REPRICING_OF_ORDER;
-      case '4' -> BROKER_OPTION;
-      case '5' -> PARTIAL_DECLINE_OF_ORDERQTY;
-      case '6' -> CANCEL_ON_TRADING_HALT;
-      case '7' -> CANCEL_ON_SYSTEM_FAILURE;
-      case '8' -> MARKET;
-      case '9' -> 
+      case 50 -> VERBAL_CHANGE;
+      case 51 -> REPRICING_OF_ORDER;
+      case 52 -> BROKER_OPTION;
+      case 53 -> PARTIAL_DECLINE_OF_ORDERQTY;
+      case 54 -> CANCEL_ON_TRADING_HALT;
+      case 55 -> CANCEL_ON_SYSTEM_FAILURE;
+      case 56 -> MARKET;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> CANCELED_NOT_BEST;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

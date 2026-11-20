@@ -2650,6 +2650,6 @@ public class AllocationInstruction extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

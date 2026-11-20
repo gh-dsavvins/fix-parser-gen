@@ -26,23 +26,23 @@ public class Product extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> AGENCY;
-        case '0' -> MORTGAGE;
-        case '1' -> MUNICIPAL;
-        case '2' -> OTHER;
-        case '3' -> FINANCING;
+        case 48 -> MORTGAGE;
+        case 49 -> MUNICIPAL;
+        case 50 -> OTHER;
+        case 51 -> FINANCING;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> COMMODITY;
-      case '3' -> CORPORATE;
-      case '4' -> CURRENCY;
-      case '5' -> EQUITY;
-      case '6' -> GOVERNMENT;
-      case '7' -> INDEX;
-      case '8' -> LOAN;
-      case '9' -> MONEYMARKET;
+      case 50 -> COMMODITY;
+      case 51 -> CORPORATE;
+      case 52 -> CURRENCY;
+      case 53 -> EQUITY;
+      case 54 -> GOVERNMENT;
+      case 55 -> INDEX;
+      case 56 -> LOAN;
+      case 57 -> MONEYMARKET;
       default -> throw new RuntimeException("value");
     };
   }

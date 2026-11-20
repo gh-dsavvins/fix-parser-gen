@@ -16,9 +16,9 @@ public class PosQtyStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SUBMITTED;
-      case '1' -> ACCEPTED;
-      case '2' -> REJECTED;
+      case 48 -> SUBMITTED;
+      case 49 -> ACCEPTED;
+      case 50 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

@@ -18,11 +18,11 @@ public class PosMaintStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ACCEPTED;
-      case '1' -> ACCEPTED_WITH_WARNINGS;
-      case '2' -> REJECTED;
-      case '3' -> COMPLETED;
-      case '4' -> COMPLETED_WITH_WARNINGS;
+      case 48 -> ACCEPTED;
+      case 49 -> ACCEPTED_WITH_WARNINGS;
+      case 50 -> REJECTED;
+      case 51 -> COMPLETED;
+      case 52 -> COMPLETED_WITH_WARNINGS;
       default -> throw new RuntimeException("value");
     };
   }

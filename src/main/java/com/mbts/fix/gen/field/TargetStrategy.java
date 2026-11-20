@@ -16,9 +16,9 @@ public class TargetStrategy extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> VWAP;
-      case '2' -> PARTICIPATE;
-      case '3' -> MININIZE_MARKET_IMPACT;
+      case 49 -> VWAP;
+      case 50 -> PARTICIPATE;
+      case 51 -> MININIZE_MARKET_IMPACT;
       default -> throw new RuntimeException("value");
     };
   }

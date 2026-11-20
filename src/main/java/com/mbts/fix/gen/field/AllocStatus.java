@@ -19,12 +19,12 @@ public class AllocStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ACCEPTED;
-      case '1' -> BLOCK_LEVEL_REJECT;
-      case '2' -> ACCOUNT_LEVEL_REJECT;
-      case '3' -> RECEIVED;
-      case '4' -> INCOMPLETE;
-      case '5' -> REJECTED_BY_INTERMEDIARY;
+      case 48 -> ACCEPTED;
+      case 49 -> BLOCK_LEVEL_REJECT;
+      case 50 -> ACCOUNT_LEVEL_REJECT;
+      case 51 -> RECEIVED;
+      case 52 -> INCOMPLETE;
+      case 53 -> REJECTED_BY_INTERMEDIARY;
       default -> throw new RuntimeException("value");
     };
   }

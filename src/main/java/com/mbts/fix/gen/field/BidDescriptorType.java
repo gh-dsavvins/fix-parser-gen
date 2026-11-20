@@ -16,9 +16,9 @@ public class BidDescriptorType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> SECTOR;
-      case '2' -> COUNTRY;
-      case '3' -> INDEX;
+      case 49 -> SECTOR;
+      case 50 -> COUNTRY;
+      case 51 -> INDEX;
       default -> throw new RuntimeException("value");
     };
   }

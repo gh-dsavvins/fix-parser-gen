@@ -17,10 +17,10 @@ public class QuoteType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> INDICATIVE;
-      case '1' -> TRADEABLE;
-      case '2' -> RESTRICTED_TRADEABLE;
-      case '3' -> COUNTER;
+      case 48 -> INDICATIVE;
+      case 49 -> TRADEABLE;
+      case 50 -> RESTRICTED_TRADEABLE;
+      case 51 -> COUNTER;
       default -> throw new RuntimeException("value");
     };
   }

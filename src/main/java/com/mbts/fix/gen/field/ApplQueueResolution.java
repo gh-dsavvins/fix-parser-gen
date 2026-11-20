@@ -17,10 +17,10 @@ public class ApplQueueResolution extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NO_ACTION_TAKEN;
-      case '1' -> QUEUE_FLUSHED;
-      case '2' -> OVERLAY_LAST;
-      case '3' -> END_SESSION;
+      case 48 -> NO_ACTION_TAKEN;
+      case 49 -> QUEUE_FLUSHED;
+      case 50 -> OVERLAY_LAST;
+      case 51 -> END_SESSION;
       default -> throw new RuntimeException("value");
     };
   }

@@ -15,8 +15,8 @@ public class PreallocMethod extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PRO_RATA;
-      case '1' -> DO_NOT_PRO_RATA_DISCUSS_FIRST;
+      case 48 -> PRO_RATA;
+      case 49 -> DO_NOT_PRO_RATA_DISCUSS_FIRST;
       default -> throw new RuntimeException("value");
     };
   }

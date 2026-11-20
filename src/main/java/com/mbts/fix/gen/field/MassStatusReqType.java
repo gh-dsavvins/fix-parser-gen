@@ -21,14 +21,14 @@ public class MassStatusReqType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> STATUS_FOR_ORDERS_FOR_A_SECURITY;
-      case '2' -> STATUS_FOR_ORDERS_FOR_AN_UNDERLYING_SECURITY;
-      case '3' -> STATUS_FOR_ORDERS_FOR_A_PRODUCT;
-      case '4' -> STATUS_FOR_ORDERS_FOR_A_CFICODE;
-      case '5' -> STATUS_FOR_ORDERS_FOR_A_SECURITYTYPE;
-      case '6' -> STATUS_FOR_ORDERS_FOR_A_TRADING_SESSION;
-      case '7' -> STATUS_FOR_ALL_ORDERS;
-      case '8' -> STATUS_FOR_ORDERS_FOR_A_PARTYID;
+      case 49 -> STATUS_FOR_ORDERS_FOR_A_SECURITY;
+      case 50 -> STATUS_FOR_ORDERS_FOR_AN_UNDERLYING_SECURITY;
+      case 51 -> STATUS_FOR_ORDERS_FOR_A_PRODUCT;
+      case 52 -> STATUS_FOR_ORDERS_FOR_A_CFICODE;
+      case 53 -> STATUS_FOR_ORDERS_FOR_A_SECURITYTYPE;
+      case 54 -> STATUS_FOR_ORDERS_FOR_A_TRADING_SESSION;
+      case 55 -> STATUS_FOR_ALL_ORDERS;
+      case 56 -> STATUS_FOR_ORDERS_FOR_A_PARTYID;
       default -> throw new RuntimeException("value");
     };
   }

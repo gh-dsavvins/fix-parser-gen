@@ -16,9 +16,9 @@ public class ProgRptReqs extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> BUYSIDE_EXPLICITLY_REQUESTS_STATUS_USING_STATUSREQUEST;
-      case '2' -> SELLSIDE_PERIODICALLY_SENDS_STATUS_USING_LISTSTATUS_PERIOD_OPTIONALLY_SPECIFIED_IN_PROGRESSPERIOD;
-      case '3' -> REAL_TIME_EXECUTION_REPORTS;
+      case 49 -> BUYSIDE_EXPLICITLY_REQUESTS_STATUS_USING_STATUSREQUEST;
+      case 50 -> SELLSIDE_PERIODICALLY_SENDS_STATUS_USING_LISTSTATUS_PERIOD_OPTIONALLY_SPECIFIED_IN_PROGRESSPERIOD;
+      case 51 -> REAL_TIME_EXECUTION_REPORTS;
       default -> throw new RuntimeException("value");
     };
   }

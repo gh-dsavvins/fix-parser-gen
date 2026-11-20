@@ -17,10 +17,10 @@ public class QuoteCancelType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> CANCEL_FOR_SYMBOL;
-      case '2' -> CANCEL_FOR_SECURITY_TYPE;
-      case '3' -> CANCEL_FOR_UNDERLYING_SYMBOL;
-      case '4' -> CANCEL_ALL_QUOTES;
+      case 49 -> CANCEL_FOR_SYMBOL;
+      case 50 -> CANCEL_FOR_SECURITY_TYPE;
+      case 51 -> CANCEL_FOR_UNDERLYING_SYMBOL;
+      case 52 -> CANCEL_ALL_QUOTES;
       default -> throw new RuntimeException("value");
     };
   }

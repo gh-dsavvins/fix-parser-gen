@@ -27,24 +27,24 @@ public class AllocRejCode extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNKNOWN_ACCOUNT;
-      case '1' -> 
+      case 48 -> UNKNOWN_ACCOUNT;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> INCORRECT_QUANTITY;
-        case '0' -> UNKNOWN_OR_STALE_EXECID;
-        case '1' -> MISMATCHED_DATA_VALUE;
-        case '2' -> UNKNOWN_CLORDID;
-        case '3' -> WAREHOUSE_REQUEST_REJECTED;
+        case 48 -> UNKNOWN_OR_STALE_EXECID;
+        case 49 -> MISMATCHED_DATA_VALUE;
+        case 50 -> UNKNOWN_CLORDID;
+        case 51 -> WAREHOUSE_REQUEST_REJECTED;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> INCORRECT_AVERAGE_PRICE;
-      case '3' -> UNKNOWN_EXECUTING_BROKER_MNEMONIC;
-      case '4' -> COMMISSION_DIFFERENCE;
-      case '5' -> UNKNOWN_ORDERID;
-      case '6' -> UNKNOWN_LISTID;
-      case '7' -> OTHER;
-      case '8' -> INCORRECT_ALLOCATED_QUANTITY;
-      case '9' -> CALCULATION_DIFFERENCE;
+      case 50 -> INCORRECT_AVERAGE_PRICE;
+      case 51 -> UNKNOWN_EXECUTING_BROKER_MNEMONIC;
+      case 52 -> COMMISSION_DIFFERENCE;
+      case 53 -> UNKNOWN_ORDERID;
+      case 54 -> UNKNOWN_LISTID;
+      case 55 -> OTHER;
+      case 56 -> INCORRECT_ALLOCATED_QUANTITY;
+      case 57 -> CALCULATION_DIFFERENCE;
       default -> throw new RuntimeException("value");
     };
   }

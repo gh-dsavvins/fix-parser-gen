@@ -17,10 +17,10 @@ public class DeliveryType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> VERSUS_PAYMENT_DELIVER;
-      case '1' -> FREE_DELIVER;
-      case '2' -> TRI_PARTY;
-      case '3' -> HOLD_IN_CUSTODY;
+      case 48 -> VERSUS_PAYMENT_DELIVER;
+      case 49 -> FREE_DELIVER;
+      case 50 -> TRI_PARTY;
+      case 51 -> HOLD_IN_CUSTODY;
       default -> throw new RuntimeException("value");
     };
   }

@@ -19,12 +19,12 @@ public class QuoteRespType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> HIT_LIFT;
-      case '2' -> COUNTER;
-      case '3' -> EXPIRED;
-      case '4' -> COVER;
-      case '5' -> DONE_AWAY;
-      case '6' -> PASS;
+      case 49 -> HIT_LIFT;
+      case 50 -> COUNTER;
+      case 51 -> EXPIRED;
+      case 52 -> COVER;
+      case 53 -> DONE_AWAY;
+      case 54 -> PASS;
       default -> throw new RuntimeException("value");
     };
   }

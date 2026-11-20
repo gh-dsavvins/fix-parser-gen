@@ -15,8 +15,8 @@ public class ExerciseMethod extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> AUTOMATIC;
-      case 'M' -> MANUAL;
+      case 65 -> AUTOMATIC;
+      case 77 -> MANUAL;
       default -> throw new RuntimeException("value");
     };
   }

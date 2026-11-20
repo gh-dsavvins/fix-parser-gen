@@ -25,22 +25,22 @@ public class MiscFeeType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> REGULATORY;
-        case '0' -> PER_TRANSACTION;
-        case '1' -> CONVERSION;
-        case '2' -> AGENT;
+        case 48 -> PER_TRANSACTION;
+        case 49 -> CONVERSION;
+        case 50 -> AGENT;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> TAX;
-      case '3' -> LOCAL_COMMISSION;
-      case '4' -> EXCHANGE_FEES;
-      case '5' -> STAMP;
-      case '6' -> LEVY;
-      case '7' -> OTHER;
-      case '8' -> MARKUP;
-      case '9' -> CONSUMPTION_TAX;
+      case 50 -> TAX;
+      case 51 -> LOCAL_COMMISSION;
+      case 52 -> EXCHANGE_FEES;
+      case 53 -> STAMP;
+      case 54 -> LEVY;
+      case 55 -> OTHER;
+      case 56 -> MARKUP;
+      case 57 -> CONSUMPTION_TAX;
       default -> throw new RuntimeException("value");
     };
   }

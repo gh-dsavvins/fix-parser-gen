@@ -1635,6 +1635,6 @@ public class MarketDataIncrementalRefresh extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

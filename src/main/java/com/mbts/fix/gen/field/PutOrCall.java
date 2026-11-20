@@ -15,8 +15,8 @@ public class PutOrCall extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PUT;
-      case '1' -> CALL;
+      case 48 -> PUT;
+      case 49 -> CALL;
       default -> throw new RuntimeException("value");
     };
   }

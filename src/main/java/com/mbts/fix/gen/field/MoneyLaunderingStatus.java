@@ -18,11 +18,11 @@ public class MoneyLaunderingStatus extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> EXEMPT_BELOW_THE_LIMIT;
-      case '2' -> EXEMPT_CLIENT_MONEY_TYPE_EXEMPTION;
-      case '3' -> EXEMPT_AUTHORISED_CREDIT_OR_FINANCIAL_INSTITUTION;
-      case 'N' -> NOT_CHECKED;
-      case 'Y' -> PASSED;
+      case 49 -> EXEMPT_BELOW_THE_LIMIT;
+      case 50 -> EXEMPT_CLIENT_MONEY_TYPE_EXEMPTION;
+      case 51 -> EXEMPT_AUTHORISED_CREDIT_OR_FINANCIAL_INSTITUTION;
+      case 78 -> NOT_CHECKED;
+      case 89 -> PASSED;
       default -> throw new RuntimeException("value");
     };
   }

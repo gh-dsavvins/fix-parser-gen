@@ -15,8 +15,8 @@ public class DeleteReason extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> CANCELATION;
-      case '1' -> ERROR;
+      case 48 -> CANCELATION;
+      case 49 -> ERROR;
       default -> throw new RuntimeException("value");
     };
   }

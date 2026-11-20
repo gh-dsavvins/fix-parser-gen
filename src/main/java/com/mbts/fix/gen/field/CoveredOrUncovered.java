@@ -15,8 +15,8 @@ public class CoveredOrUncovered extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> COVERED;
-      case '1' -> UNCOVERED;
+      case 48 -> COVERED;
+      case 49 -> UNCOVERED;
       default -> throw new RuntimeException("value");
     };
   }

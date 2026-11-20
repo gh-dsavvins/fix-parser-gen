@@ -1436,6 +1436,6 @@ public class OrderCancelRequest extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

@@ -15,8 +15,8 @@ public class NetworkStatusResponseType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> FULL;
-      case '2' -> INCREMENTAL_UPDATE;
+      case 49 -> FULL;
+      case 50 -> INCREMENTAL_UPDATE;
       default -> throw new RuntimeException("value");
     };
   }

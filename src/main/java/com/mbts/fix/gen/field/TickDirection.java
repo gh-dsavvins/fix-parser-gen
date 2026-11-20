@@ -17,10 +17,10 @@ public class TickDirection extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PLUS_TICK;
-      case '1' -> ZERO_PLUS_TICK;
-      case '2' -> MINUS_TICK;
-      case '3' -> ZERO_MINUS_TICK;
+      case 48 -> PLUS_TICK;
+      case 49 -> ZERO_PLUS_TICK;
+      case 50 -> MINUS_TICK;
+      case 51 -> ZERO_MINUS_TICK;
       default -> throw new RuntimeException("value");
     };
   }

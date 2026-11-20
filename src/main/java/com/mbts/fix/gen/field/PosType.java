@@ -32,53 +32,53 @@ public class PosType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> 
+      case 65 -> 
       switch(bytes[valBeg + 1]) {
-        case 'L' -> ALLOCATION_TRADE_QTY;
-        case 'S' -> 
+        case 76 -> ALLOCATION_TRADE_QTY;
+        case 83 -> 
         switch(bytes[valBeg + 2]) {
           case '' -> OPTION_ASSIGNMENT;
-          case 'F' -> AS_OF_TRADE_QTY;
+          case 70 -> AS_OF_TRADE_QTY;
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'D' -> DELIVERY_QTY;
-      case 'E' -> 
+      case 68 -> DELIVERY_QTY;
+      case 69 -> 
       switch(bytes[valBeg + 1]) {
-        case 'T' -> ELECTRONIC_TRADE_QTY;
-        case 'X' -> OPTION_EXERCISE_QTY;
+        case 84 -> ELECTRONIC_TRADE_QTY;
+        case 88 -> OPTION_EXERCISE_QTY;
         default -> throw new RuntimeException("value");
       };
-      case 'F' -> END_OF_DAY_QTY;
-      case 'I' -> 
+      case 70 -> END_OF_DAY_QTY;
+      case 73 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> INTRA_SPREAD_QTY;
-        case 'E' -> INTER_SPREAD_QTY;
+        case 65 -> INTRA_SPREAD_QTY;
+        case 69 -> INTER_SPREAD_QTY;
         default -> throw new RuntimeException("value");
       };
-      case 'P' -> 
+      case 80 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> ADJUSTMENT_QTY;
-        case 'I' -> PIT_TRADE_QTY;
+        case 65 -> ADJUSTMENT_QTY;
+        case 73 -> PIT_TRADE_QTY;
         default -> throw new RuntimeException("value");
       };
-      case 'S' -> 
+      case 83 -> 
       switch(bytes[valBeg + 1]) {
-        case 'O' -> START_OF_DAY_QTY;
-        case 'P' -> INTEGRAL_SPLIT;
+        case 79 -> START_OF_DAY_QTY;
+        case 80 -> INTEGRAL_SPLIT;
         default -> throw new RuntimeException("value");
       };
-      case 'T' -> 
+      case 84 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> TRANSACTION_FROM_ASSIGNMENT;
-        case 'O' -> TOTAL_TRANSACTION_QTY;
-        case 'Q' -> TRANSACTION_QUANTITY;
-        case 'R' -> TRANSFER_TRADE_QTY;
-        case 'X' -> TRANSACTION_FROM_EXERCISE;
+        case 65 -> TRANSACTION_FROM_ASSIGNMENT;
+        case 79 -> TOTAL_TRANSACTION_QTY;
+        case 81 -> TRANSACTION_QUANTITY;
+        case 82 -> TRANSFER_TRADE_QTY;
+        case 88 -> TRANSACTION_FROM_EXERCISE;
         default -> throw new RuntimeException("value");
       };
-      case 'X' -> CROSS_MARGIN_QTY;
+      case 88 -> CROSS_MARGIN_QTY;
       default -> throw new RuntimeException("value");
     };
   }

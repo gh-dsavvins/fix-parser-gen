@@ -231,7 +231,7 @@ public class Generator {
     b.append(T[1]).append("public Field map(int fldBeg) {\n");
     b.append(T[2]).append("int beg = fldBeg;\n");
     printFieldSwitch(0, tags.size(), 2, 0, tags, b);
-    b.append (T[2]).append ("return unknownField(fldBeg);\n");
+    b.append (T[2]).append ("return unknownField(beg);\n");
     b.append (T[1]).append ("}\n");
   }
 
@@ -266,7 +266,7 @@ public class Generator {
     if(groupCount == 1) {
       b.append(T[tab]).append("if(bytes[fldBeg] == '").append(firstStringInGroup.charAt(ix++)).append("'");
       while(ix < firstStringInGroup.length()) {
-        b.append(" && bytes[fldBeg++] == '").append(firstStringInGroup.charAt(ix)).append("'");
+        b.append(" && bytes[++fldBeg] == '").append(firstStringInGroup.charAt(ix)).append("'");
         ix++;
       }
       b.append(" && bytes[++fldBeg] == '=') {\n");

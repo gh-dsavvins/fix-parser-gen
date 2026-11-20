@@ -16,9 +16,9 @@ public class MatchStatus extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> COMPARED_MATCHED_OR_AFFIRMED;
-      case '1' -> UNCOMPARED_UNMATCHED_OR_UNAFFIRMED;
-      case '2' -> ADVISORY_OR_ALERT;
+      case 48 -> COMPARED_MATCHED_OR_AFFIRMED;
+      case 49 -> UNCOMPARED_UNMATCHED_OR_UNAFFIRMED;
+      case 50 -> ADVISORY_OR_ALERT;
       default -> throw new RuntimeException("value");
     };
   }

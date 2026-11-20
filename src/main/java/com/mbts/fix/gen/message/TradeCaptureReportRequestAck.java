@@ -1539,6 +1539,6 @@ public class TradeCaptureReportRequestAck extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

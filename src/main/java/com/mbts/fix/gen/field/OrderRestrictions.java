@@ -23,16 +23,16 @@ public class OrderRestrictions extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> PROGRAM_TRADE;
-      case '2' -> INDEX_ARBITRAGE;
-      case '3' -> NON_INDEX_ARBITRAGE;
-      case '4' -> COMPETING_MARKET_MAKER;
-      case '5' -> ACTING_AS_MARKET_MAKER_OR_SPECIALIST_IN_THE_SECURITY;
-      case '6' -> ACTING_AS_MARKET_MAKER_OR_SPECIALIST_IN_THE_UNDERLYING_SECURITY_OF_A_DERIVATIVE_SECURITY;
-      case '7' -> FOREIGN_ENTITY;
-      case '8' -> EXTERNAL_MARKET_PARTICIPANT;
-      case '9' -> EXTERNAL_INTER_CONNECTED_MARKET_LINKAGE;
-      case 'A' -> RISKLESS_ARBITRAGE;
+      case 49 -> PROGRAM_TRADE;
+      case 50 -> INDEX_ARBITRAGE;
+      case 51 -> NON_INDEX_ARBITRAGE;
+      case 52 -> COMPETING_MARKET_MAKER;
+      case 53 -> ACTING_AS_MARKET_MAKER_OR_SPECIALIST_IN_THE_SECURITY;
+      case 54 -> ACTING_AS_MARKET_MAKER_OR_SPECIALIST_IN_THE_UNDERLYING_SECURITY_OF_A_DERIVATIVE_SECURITY;
+      case 55 -> FOREIGN_ENTITY;
+      case 56 -> EXTERNAL_MARKET_PARTICIPANT;
+      case 57 -> EXTERNAL_INTER_CONNECTED_MARKET_LINKAGE;
+      case 65 -> RISKLESS_ARBITRAGE;
       default -> throw new RuntimeException("value");
     };
   }

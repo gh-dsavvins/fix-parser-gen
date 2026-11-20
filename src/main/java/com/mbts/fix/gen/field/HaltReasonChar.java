@@ -19,12 +19,12 @@ public class HaltReasonChar extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'D' -> NEWS_DISSEMINATION;
-      case 'E' -> ORDER_INFLUX;
-      case 'I' -> ORDER_IMBALANCE;
-      case 'M' -> ADDITIONAL_INFORMATION;
-      case 'P' -> NEWS_PENDING;
-      case 'X' -> EQUIPMENT_CHANGEOVER;
+      case 68 -> NEWS_DISSEMINATION;
+      case 69 -> ORDER_INFLUX;
+      case 73 -> ORDER_IMBALANCE;
+      case 77 -> ADDITIONAL_INFORMATION;
+      case 80 -> NEWS_PENDING;
+      case 88 -> EQUIPMENT_CHANGEOVER;
       default -> throw new RuntimeException("value");
     };
   }

@@ -2384,6 +2384,6 @@ public class CrossOrderCancelReplaceRequest extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

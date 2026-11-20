@@ -19,12 +19,12 @@ public class CommType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> PER_UNIT;
-      case '2' -> PERCENTAGE;
-      case '3' -> ABSOLUTE;
-      case '4' -> _4;
-      case '5' -> _5;
-      case '6' -> POINTS_PER_BOND_OR_CONTRACT_SUPPLY_CONTRACTMULTIPLIER;
+      case 49 -> PER_UNIT;
+      case 50 -> PERCENTAGE;
+      case 51 -> ABSOLUTE;
+      case 52 -> _4;
+      case 53 -> _5;
+      case 54 -> POINTS_PER_BOND_OR_CONTRACT_SUPPLY_CONTRACTMULTIPLIER;
       default -> throw new RuntimeException("value");
     };
   }

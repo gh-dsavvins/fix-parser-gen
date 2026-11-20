@@ -17,10 +17,10 @@ public class LegSwapType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> PAR_FOR_PAR;
-      case '2' -> MODIFIED_DURATION;
-      case '4' -> RISK;
-      case '5' -> PROCEEDS;
+      case 49 -> PAR_FOR_PAR;
+      case 50 -> MODIFIED_DURATION;
+      case 52 -> RISK;
+      case 53 -> PROCEEDS;
       default -> throw new RuntimeException("value");
     };
   }

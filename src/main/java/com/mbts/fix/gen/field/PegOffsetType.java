@@ -17,10 +17,10 @@ public class PegOffsetType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PRICE;
-      case '1' -> BASIS_POINTS;
-      case '2' -> TICKS;
-      case '3' -> PRICE_TIER;
+      case 48 -> PRICE;
+      case 49 -> BASIS_POINTS;
+      case 50 -> TICKS;
+      case 51 -> PRICE_TIER;
       default -> throw new RuntimeException("value");
     };
   }

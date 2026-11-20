@@ -15,8 +15,8 @@ public class SettlCurrFxRateCalc extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'D' -> DIVIDE;
-      case 'M' -> MULTIPLY;
+      case 68 -> DIVIDE;
+      case 77 -> MULTIPLY;
       default -> throw new RuntimeException("value");
     };
   }

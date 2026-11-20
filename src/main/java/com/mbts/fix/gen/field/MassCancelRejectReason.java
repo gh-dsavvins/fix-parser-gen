@@ -21,14 +21,14 @@ public class MassCancelRejectReason extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> MASS_CANCEL_NOT_SUPPORTED;
-      case '1' -> INVALID_OR_UNKNOWN_SECURITY;
-      case '2' -> INVALID_OR_UNKNOWN_UNDERLYING;
-      case '3' -> INVALID_OR_UNKNOWN_PRODUCT;
-      case '4' -> INVALID_OR_UNKNOWN_CFICODE;
-      case '5' -> INVALID_OR_UNKNOWN_SECURITY_TYPE;
-      case '6' -> INVALID_OR_UNKNOWN_TRADING_SESSION;
-      case '9' -> OTHER;
+      case 48 -> MASS_CANCEL_NOT_SUPPORTED;
+      case 49 -> INVALID_OR_UNKNOWN_SECURITY;
+      case 50 -> INVALID_OR_UNKNOWN_UNDERLYING;
+      case 51 -> INVALID_OR_UNKNOWN_PRODUCT;
+      case 52 -> INVALID_OR_UNKNOWN_CFICODE;
+      case 53 -> INVALID_OR_UNKNOWN_SECURITY_TYPE;
+      case 54 -> INVALID_OR_UNKNOWN_TRADING_SESSION;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

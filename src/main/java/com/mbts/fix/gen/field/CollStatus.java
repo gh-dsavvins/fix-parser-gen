@@ -18,11 +18,11 @@ public class CollStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNASSIGNED;
-      case '1' -> PARTIALLY_ASSIGNED;
-      case '2' -> ASSIGNMENT_PROPOSED;
-      case '3' -> ASSIGNED;
-      case '4' -> CHALLENGED;
+      case 48 -> UNASSIGNED;
+      case 49 -> PARTIALLY_ASSIGNED;
+      case 50 -> ASSIGNMENT_PROPOSED;
+      case 51 -> ASSIGNED;
+      case 52 -> CHALLENGED;
       default -> throw new RuntimeException("value");
     };
   }

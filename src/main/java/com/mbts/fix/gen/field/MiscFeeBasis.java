@@ -16,9 +16,9 @@ public class MiscFeeBasis extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ABSOLUTE;
-      case '1' -> PER_UNIT;
-      case '2' -> PERCENTAGE;
+      case 48 -> ABSOLUTE;
+      case 49 -> PER_UNIT;
+      case 50 -> PERCENTAGE;
       default -> throw new RuntimeException("value");
     };
   }

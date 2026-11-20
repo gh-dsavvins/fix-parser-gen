@@ -15,8 +15,8 @@ public class AllocLinkType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> F_X_NETTING;
-      case '1' -> F_X_SWAP;
+      case 48 -> F_X_NETTING;
+      case 49 -> F_X_SWAP;
       default -> throw new RuntimeException("value");
     };
   }

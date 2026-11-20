@@ -16,9 +16,9 @@ public class IOITransType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'C' -> CANCEL;
-      case 'N' -> NEW;
-      case 'R' -> REPLACE;
+      case 67 -> CANCEL;
+      case 78 -> NEW;
+      case 82 -> REPLACE;
       default -> throw new RuntimeException("value");
     };
   }

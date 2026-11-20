@@ -2370,6 +2370,6 @@ public class NewOrderCross extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

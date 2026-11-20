@@ -19,12 +19,12 @@ public class OpenCloseSettlFlag extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> DAILY_OPEN;
-      case '1' -> SESSION_OPEN;
-      case '2' -> DELIVERY_SETTLEMENT_ENTRY;
-      case '3' -> EXPECTED_ENTRY;
-      case '4' -> ENTRY_FROM_PREVIOUS_BUSINESS_DAY;
-      case '5' -> THEORETICAL_PRICE_VALUE;
+      case 48 -> DAILY_OPEN;
+      case 49 -> SESSION_OPEN;
+      case 50 -> DELIVERY_SETTLEMENT_ENTRY;
+      case 51 -> EXPECTED_ENTRY;
+      case 52 -> ENTRY_FROM_PREVIOUS_BUSINESS_DAY;
+      case 53 -> THEORETICAL_PRICE_VALUE;
       default -> throw new RuntimeException("value");
     };
   }

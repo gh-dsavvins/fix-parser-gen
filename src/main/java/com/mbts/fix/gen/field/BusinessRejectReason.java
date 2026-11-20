@@ -21,14 +21,14 @@ public class BusinessRejectReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> OTHER;
-      case '1' -> UNKOWN_ID;
-      case '2' -> UNKNOWN_SECURITY;
-      case '3' -> UNSUPPORTED_MESSAGE_TYPE;
-      case '4' -> APPLICATION_NOT_AVAILABLE;
-      case '5' -> CONDITIONALLY_REQUIRED_FIELD_MISSING;
-      case '6' -> NOT_AUTHORIZED;
-      case '7' -> DELIVERTO_FIRM_NOT_AVAILABLE_AT_THIS_TIME;
+      case 48 -> OTHER;
+      case 49 -> UNKOWN_ID;
+      case 50 -> UNKNOWN_SECURITY;
+      case 51 -> UNSUPPORTED_MESSAGE_TYPE;
+      case 52 -> APPLICATION_NOT_AVAILABLE;
+      case 53 -> CONDITIONALLY_REQUIRED_FIELD_MISSING;
+      case 54 -> NOT_AUTHORIZED;
+      case 55 -> DELIVERTO_FIRM_NOT_AVAILABLE_AT_THIS_TIME;
       default -> throw new RuntimeException("value");
     };
   }

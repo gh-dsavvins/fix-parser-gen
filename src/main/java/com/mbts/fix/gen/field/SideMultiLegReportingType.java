@@ -16,9 +16,9 @@ public class SideMultiLegReportingType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> SINGLE_SECURITY;
-      case '2' -> INDIVIDUAL_LEG_OF_A_MULTI_LEG_SECURITY;
-      case '3' -> MULTI_LEG_SECURITY;
+      case 49 -> SINGLE_SECURITY;
+      case 50 -> INDIVIDUAL_LEG_OF_A_MULTI_LEG_SECURITY;
+      case 51 -> MULTI_LEG_SECURITY;
       default -> throw new RuntimeException("value");
     };
   }

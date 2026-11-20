@@ -16,9 +16,9 @@ public class TradeRequestStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ACCEPTED;
-      case '1' -> COMPLETED;
-      case '2' -> REJECTED;
+      case 48 -> ACCEPTED;
+      case 49 -> COMPLETED;
+      case 50 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

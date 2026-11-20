@@ -17,10 +17,10 @@ public class AdjustmentType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PROCESS_REQUEST_AS_MARGIN_DISPOSITION;
-      case '1' -> DELTA_PLUS;
-      case '2' -> DELTA_MINUS;
-      case '3' -> FINAL;
+      case 48 -> PROCESS_REQUEST_AS_MARGIN_DISPOSITION;
+      case 49 -> DELTA_PLUS;
+      case 50 -> DELTA_MINUS;
+      case 51 -> FINAL;
       default -> throw new RuntimeException("value");
     };
   }

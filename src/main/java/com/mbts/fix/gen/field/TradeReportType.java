@@ -21,14 +21,14 @@ public class TradeReportType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SUBMIT;
-      case '1' -> ALLEGED;
-      case '2' -> ACCEPT;
-      case '3' -> DECLINE;
-      case '4' -> ADDENDUM;
-      case '5' -> NO_WAS;
-      case '6' -> TRADE_REPORT_CANCEL;
-      case '7' -> LOCKED_IN_TRADE_BREAK;
+      case 48 -> SUBMIT;
+      case 49 -> ALLEGED;
+      case 50 -> ACCEPT;
+      case 51 -> DECLINE;
+      case 52 -> ADDENDUM;
+      case 53 -> NO_WAS;
+      case 54 -> TRADE_REPORT_CANCEL;
+      case 55 -> LOCKED_IN_TRADE_BREAK;
       default -> throw new RuntimeException("value");
     };
   }

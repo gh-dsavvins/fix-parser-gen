@@ -15,8 +15,8 @@ public class CxlRejResponseTo extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ORDER_CANCEL_REQUEST;
-      case '2' -> ORDER_CANCEL_REPLACE_REQUEST;
+      case 49 -> ORDER_CANCEL_REQUEST;
+      case 50 -> ORDER_CANCEL_REPLACE_REQUEST;
       default -> throw new RuntimeException("value");
     };
   }

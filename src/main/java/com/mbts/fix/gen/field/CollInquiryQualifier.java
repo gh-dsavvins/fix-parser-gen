@@ -21,14 +21,14 @@ public class CollInquiryQualifier extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> TRADEDATE;
-      case '1' -> GC_INSTRUMENT;
-      case '2' -> COLLATERALINSTRUMENT;
-      case '3' -> SUBSTITUTION_ELIGIBLE;
-      case '4' -> NOT_ASSIGNED;
-      case '5' -> PARTIALLY_ASSIGNED;
-      case '6' -> FULLY_ASSIGNED;
-      case '7' -> OUTSTANDING_TRADES;
+      case 48 -> TRADEDATE;
+      case 49 -> GC_INSTRUMENT;
+      case 50 -> COLLATERALINSTRUMENT;
+      case 51 -> SUBSTITUTION_ELIGIBLE;
+      case 52 -> NOT_ASSIGNED;
+      case 53 -> PARTIALLY_ASSIGNED;
+      case 54 -> FULLY_ASSIGNED;
+      case 55 -> OUTSTANDING_TRADES;
       default -> throw new RuntimeException("value");
     };
   }

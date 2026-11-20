@@ -2279,6 +2279,6 @@ public class QuoteStatusReport extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

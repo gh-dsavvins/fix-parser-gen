@@ -17,10 +17,10 @@ public class CancellationRights extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'M' -> NO_WAIVER_AGREEMENT;
-      case 'N' -> NO_EXECUTION_ONLY;
-      case 'O' -> NO_INSTITUTIONAL;
-      case 'Y' -> YES;
+      case 77 -> NO_WAIVER_AGREEMENT;
+      case 78 -> NO_EXECUTION_ONLY;
+      case 79 -> NO_INSTITUTIONAL;
+      case 89 -> YES;
       default -> throw new RuntimeException("value");
     };
   }

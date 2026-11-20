@@ -19,12 +19,12 @@ public class UserStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> LOGGED_IN;
-      case '2' -> NOT_LOGGED_IN;
-      case '3' -> USER_NOT_RECOGNISED;
-      case '4' -> PASSWORD_INCORRECT;
-      case '5' -> PASSWORD_CHANGED;
-      case '6' -> OTHER;
+      case 49 -> LOGGED_IN;
+      case 50 -> NOT_LOGGED_IN;
+      case 51 -> USER_NOT_RECOGNISED;
+      case 52 -> PASSWORD_INCORRECT;
+      case 53 -> PASSWORD_CHANGED;
+      case 54 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

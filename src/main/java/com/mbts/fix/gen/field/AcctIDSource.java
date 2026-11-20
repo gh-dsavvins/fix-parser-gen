@@ -19,12 +19,12 @@ public class AcctIDSource extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> BIC;
-      case '2' -> SID_CODE;
-      case '3' -> TFM;
-      case '4' -> OMGEO;
-      case '5' -> DTCC_CODE;
-      case '9' -> OTHER;
+      case 49 -> BIC;
+      case 50 -> SID_CODE;
+      case 51 -> TFM;
+      case 52 -> OMGEO;
+      case 53 -> DTCC_CODE;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

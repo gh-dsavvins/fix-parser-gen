@@ -15,8 +15,8 @@ public class FinancialStatus extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> BANKRUPT;
-      case '2' -> PENDING_DELISTING;
+      case 49 -> BANKRUPT;
+      case 50 -> PENDING_DELISTING;
       default -> throw new RuntimeException("value");
     };
   }

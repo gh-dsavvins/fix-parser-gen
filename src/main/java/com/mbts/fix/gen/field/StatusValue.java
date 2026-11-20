@@ -17,10 +17,10 @@ public class StatusValue extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> CONNECTED;
-      case '2' -> NOT_CONNECTED_DOWN_EXPECTED_UP;
-      case '3' -> NOT_CONNECTED_DOWN_EXPECTED_DOWN;
-      case '4' -> IN_PROCESS;
+      case 49 -> CONNECTED;
+      case 50 -> NOT_CONNECTED_DOWN_EXPECTED_UP;
+      case 51 -> NOT_CONNECTED_DOWN_EXPECTED_DOWN;
+      case 52 -> IN_PROCESS;
       default -> throw new RuntimeException("value");
     };
   }

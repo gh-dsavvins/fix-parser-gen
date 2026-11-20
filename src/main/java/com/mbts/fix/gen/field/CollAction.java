@@ -16,9 +16,9 @@ public class CollAction extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> RETAIN;
-      case '1' -> ADD;
-      case '2' -> REMOVE;
+      case 48 -> RETAIN;
+      case 49 -> ADD;
+      case 50 -> REMOVE;
       default -> throw new RuntimeException("value");
     };
   }

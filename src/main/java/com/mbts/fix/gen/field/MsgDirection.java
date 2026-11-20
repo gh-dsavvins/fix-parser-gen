@@ -15,8 +15,8 @@ public class MsgDirection extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'R' -> RECEIVE;
-      case 'S' -> SEND;
+      case 82 -> RECEIVE;
+      case 83 -> SEND;
       default -> throw new RuntimeException("value");
     };
   }

@@ -36,39 +36,39 @@ public class InstrAttribType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> FLAT;
-        case '0' -> ORIGINAL_ISSUE_DISCOUNT;
-        case '1' -> CALLABLE_PUTTABLE;
-        case '2' -> ESCROWED_TO_MATURITY;
-        case '3' -> ESCROWED_TO_REDEMPTION_DATE_CALLABLE_SUPPLY_REDEMPTION_DATE_IN_THE_INSTRATTRIBVALUE;
-        case '4' -> PREREFUNDED;
-        case '5' -> IN_DEFAULT;
-        case '6' -> UNRATED;
-        case '7' -> TAXABLE;
-        case '8' -> INDEXED;
-        case '9' -> SUBJECT_TO_ALTERNATIVE_MINIMUM_TAX;
+        case 48 -> ORIGINAL_ISSUE_DISCOUNT;
+        case 49 -> CALLABLE_PUTTABLE;
+        case 50 -> ESCROWED_TO_MATURITY;
+        case 51 -> ESCROWED_TO_REDEMPTION_DATE_CALLABLE_SUPPLY_REDEMPTION_DATE_IN_THE_INSTRATTRIBVALUE;
+        case 52 -> PREREFUNDED;
+        case 53 -> IN_DEFAULT;
+        case 54 -> UNRATED;
+        case 55 -> TAXABLE;
+        case 56 -> INDEXED;
+        case 57 -> SUBJECT_TO_ALTERNATIVE_MINIMUM_TAX;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> 
+      case 50 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> ZERO_COUPON;
-        case '0' -> ORIGINAL_ISSUE_DISCOUNT_PRICE_SUPPLY_PRICE_IN_THE_INSTRATTRIBVALUE;
-        case '1' -> CALLABLE_BELOW_MATURITY_VALUE;
-        case '2' -> CALLABLE_WITHOUT_NOTICE_BY_MAIL_TO_HOLDER_UNLESS_REGISTERED;
+        case 48 -> ORIGINAL_ISSUE_DISCOUNT_PRICE_SUPPLY_PRICE_IN_THE_INSTRATTRIBVALUE;
+        case 49 -> CALLABLE_BELOW_MATURITY_VALUE;
+        case 50 -> CALLABLE_WITHOUT_NOTICE_BY_MAIL_TO_HOLDER_UNLESS_REGISTERED;
         default -> throw new RuntimeException("value");
       };
-      case '3' -> INTEREST_BEARING;
-      case '4' -> NO_PERIODIC_PAYMENTS;
-      case '5' -> VARIABLE_RATE;
-      case '6' -> LESS_FEE_FOR_PUT;
-      case '7' -> STEPPED_COUPON;
-      case '8' -> COUPON_PERIOD;
-      case '9' -> 
+      case 51 -> INTEREST_BEARING;
+      case 52 -> NO_PERIODIC_PAYMENTS;
+      case 53 -> VARIABLE_RATE;
+      case 54 -> LESS_FEE_FOR_PUT;
+      case 55 -> STEPPED_COUPON;
+      case 56 -> COUPON_PERIOD;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> WHEN_AND_IF_ISSUED;
-        case '9' -> TEXT_SUPPLY_THE_TEXT_OF_THE_ATTRIBUTE_OR_DISCLAIMER_IN_THE_INSTRATTRIBVALUE;
+        case 57 -> TEXT_SUPPLY_THE_TEXT_OF_THE_ATTRIBUTE_OR_DISCLAIMER_IN_THE_INSTRATTRIBVALUE;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

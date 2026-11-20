@@ -20,13 +20,13 @@ public class CollAsgnRejectReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNKNOWN_DEAL;
-      case '1' -> UNKNOWN_OR_INVALID_INSTRUMENT;
-      case '2' -> UNAUTHORIZED_TRANSACTION;
-      case '3' -> INSUFFICIENT_COLLATERAL;
-      case '4' -> INVALID_TYPE_OF_COLLATERAL;
-      case '5' -> EXCESSIVE_SUBSTITUTION;
-      case '9' -> OTHER;
+      case 48 -> UNKNOWN_DEAL;
+      case 49 -> UNKNOWN_OR_INVALID_INSTRUMENT;
+      case 50 -> UNAUTHORIZED_TRANSACTION;
+      case 51 -> INSUFFICIENT_COLLATERAL;
+      case 52 -> INVALID_TYPE_OF_COLLATERAL;
+      case 53 -> EXCESSIVE_SUBSTITUTION;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

@@ -15,8 +15,8 @@ public class ResponseTransportType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> INBAND_TRANSPORT_THE_REQUEST_WAS_SENT_OVER;
-      case '1' -> OUT_OF_BAND_PRE_ARRANGED_OUT_OF_BAND_DELIVERY_MECHANISM;
+      case 48 -> INBAND_TRANSPORT_THE_REQUEST_WAS_SENT_OVER;
+      case 49 -> OUT_OF_BAND_PRE_ARRANGED_OUT_OF_BAND_DELIVERY_MECHANISM;
       default -> throw new RuntimeException("value");
     };
   }

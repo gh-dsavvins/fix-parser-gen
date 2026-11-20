@@ -334,6 +334,6 @@ public class XMLnonFIX extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

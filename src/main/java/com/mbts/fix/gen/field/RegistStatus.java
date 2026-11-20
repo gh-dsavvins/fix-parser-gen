@@ -17,10 +17,10 @@ public class RegistStatus extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> ACCEPTED;
-      case 'H' -> HELD;
-      case 'N' -> REMINDER_IE_REGISTRATION_INSTRUCTIONS_ARE_STILL_OUTSTANDING;
-      case 'R' -> REJECTED;
+      case 65 -> ACCEPTED;
+      case 72 -> HELD;
+      case 78 -> REMINDER_IE_REGISTRATION_INSTRUCTIONS_ARE_STILL_OUTSTANDING;
+      case 82 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

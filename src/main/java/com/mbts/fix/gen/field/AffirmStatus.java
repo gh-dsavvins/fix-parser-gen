@@ -16,9 +16,9 @@ public class AffirmStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> RECEIVED;
-      case '2' -> CONFIRM_REJECTED_IE_NOT_AFFIRMED;
-      case '3' -> AFFIRMED;
+      case 49 -> RECEIVED;
+      case 50 -> CONFIRM_REJECTED_IE_NOT_AFFIRMED;
+      case 51 -> AFFIRMED;
       default -> throw new RuntimeException("value");
     };
   }

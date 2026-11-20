@@ -26,19 +26,19 @@ public class BasisPxType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '2' -> CLOSING_PRICE_AT_MORNING_SESSION;
-      case '3' -> CLOSING_PRICE;
-      case '4' -> CURRENT_PRICE;
-      case '5' -> SQ;
-      case '6' -> VWAP_THROUGH_A_DAY;
-      case '7' -> VWAP_THROUGH_A_MORNING_SESSION;
-      case '8' -> VWAP_THROUGH_AN_AFTERNOON_SESSION;
-      case '9' -> VWAP_THROUGH_A_DAY_EXCEPT_YORI;
-      case 'A' -> VWAP_THROUGH_A_MORNING_SESSION_EXCEPT_YORI;
-      case 'B' -> VWAP_THROUGH_AN_AFTERNOON_SESSION_EXCEPT_YORI;
-      case 'C' -> STRIKE;
-      case 'D' -> OPEN;
-      case 'Z' -> OTHERS;
+      case 50 -> CLOSING_PRICE_AT_MORNING_SESSION;
+      case 51 -> CLOSING_PRICE;
+      case 52 -> CURRENT_PRICE;
+      case 53 -> SQ;
+      case 54 -> VWAP_THROUGH_A_DAY;
+      case 55 -> VWAP_THROUGH_A_MORNING_SESSION;
+      case 56 -> VWAP_THROUGH_AN_AFTERNOON_SESSION;
+      case 57 -> VWAP_THROUGH_A_DAY_EXCEPT_YORI;
+      case 65 -> VWAP_THROUGH_A_MORNING_SESSION_EXCEPT_YORI;
+      case 66 -> VWAP_THROUGH_AN_AFTERNOON_SESSION_EXCEPT_YORI;
+      case 67 -> STRIKE;
+      case 68 -> OPEN;
+      case 90 -> OTHERS;
       default -> throw new RuntimeException("value");
     };
   }

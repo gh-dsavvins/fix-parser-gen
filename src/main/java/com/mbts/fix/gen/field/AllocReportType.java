@@ -17,10 +17,10 @@ public class AllocReportType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '3' -> SELLSIDE_CALCULATED_USING_PRELIMINARY;
-      case '4' -> SELLSIDE_CALCULATED_WITHOUT_PRELIMINARY;
-      case '5' -> WAREHOUSE_RECAP;
-      case '8' -> REQUEST_TO_INTERMEDIARY;
+      case 51 -> SELLSIDE_CALCULATED_USING_PRELIMINARY;
+      case 52 -> SELLSIDE_CALCULATED_WITHOUT_PRELIMINARY;
+      case 53 -> WAREHOUSE_RECAP;
+      case 56 -> REQUEST_TO_INTERMEDIARY;
       default -> throw new RuntimeException("value");
     };
   }

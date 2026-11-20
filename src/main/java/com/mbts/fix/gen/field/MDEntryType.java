@@ -26,19 +26,19 @@ public class MDEntryType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> BID;
-      case '1' -> OFFER;
-      case '2' -> TRADE;
-      case '3' -> INDEX_VALUE;
-      case '4' -> OPENING_PRICE;
-      case '5' -> CLOSING_PRICE;
-      case '6' -> SETTLEMENT_PRICE;
-      case '7' -> TRADING_SESSION_HIGH_PRICE;
-      case '8' -> TRADING_SESSION_LOW_PRICE;
-      case '9' -> TRADING_SESSION_VWAP_PRICE;
-      case 'A' -> IMBALANCE;
-      case 'B' -> TRADE_VOLUME;
-      case 'C' -> OPEN_INTEREST;
+      case 48 -> BID;
+      case 49 -> OFFER;
+      case 50 -> TRADE;
+      case 51 -> INDEX_VALUE;
+      case 52 -> OPENING_PRICE;
+      case 53 -> CLOSING_PRICE;
+      case 54 -> SETTLEMENT_PRICE;
+      case 55 -> TRADING_SESSION_HIGH_PRICE;
+      case 56 -> TRADING_SESSION_LOW_PRICE;
+      case 57 -> TRADING_SESSION_VWAP_PRICE;
+      case 65 -> IMBALANCE;
+      case 66 -> TRADE_VOLUME;
+      case 67 -> OPEN_INTEREST;
       default -> throw new RuntimeException("value");
     };
   }

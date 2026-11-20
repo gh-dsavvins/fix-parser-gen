@@ -16,9 +16,9 @@ public class LastLiquidityInd extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ADDED_LIQUIDITY;
-      case '2' -> REMOVED_LIQUIDITY;
-      case '3' -> LIQUIDITY_ROUTED_OUT;
+      case 49 -> ADDED_LIQUIDITY;
+      case 50 -> REMOVED_LIQUIDITY;
+      case 51 -> LIQUIDITY_ROUTED_OUT;
       default -> throw new RuntimeException("value");
     };
   }

@@ -16,9 +16,9 @@ public class HandlInst extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> AUTOMATED_EXECUTION_ORDER_PRIVATE_NO_BROKER_INTERVENTION;
-      case '2' -> AUTOMATED_EXECUTION_ORDER_PUBLIC_BROKER_INTERVENTION_OK;
-      case '3' -> MANUAL_ORDER_BEST_EXECUTION;
+      case 49 -> AUTOMATED_EXECUTION_ORDER_PRIVATE_NO_BROKER_INTERVENTION;
+      case 50 -> AUTOMATED_EXECUTION_ORDER_PUBLIC_BROKER_INTERVENTION_OK;
+      case 51 -> MANUAL_ORDER_BEST_EXECUTION;
       default -> throw new RuntimeException("value");
     };
   }

@@ -16,9 +16,9 @@ public class TradeAllocIndicator extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ALLOCATION_NOT_REQUIRED;
-      case '1' -> ALLOCATION_REQUIRED;
-      case '2' -> USE_ALLOCATION_PROVIDED_WITH_THE_TRADE;
+      case 48 -> ALLOCATION_NOT_REQUIRED;
+      case 49 -> ALLOCATION_REQUIRED;
+      case 50 -> USE_ALLOCATION_PROVIDED_WITH_THE_TRADE;
       default -> throw new RuntimeException("value");
     };
   }

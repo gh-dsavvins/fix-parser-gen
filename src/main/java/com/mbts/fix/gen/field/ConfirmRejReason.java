@@ -16,9 +16,9 @@ public class ConfirmRejReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> MISMATCHED_ACCOUNT;
-      case '2' -> MISSING_SETTLEMENT_INSTRUCTIONS;
-      case '9' -> OTHER;
+      case 49 -> MISMATCHED_ACCOUNT;
+      case 50 -> MISSING_SETTLEMENT_INSTRUCTIONS;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

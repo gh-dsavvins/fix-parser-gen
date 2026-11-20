@@ -43,44 +43,44 @@ public class TaxAdvantageType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NONE_NOT_APPLICABLE;
-      case '1' -> 
+      case 48 -> NONE_NOT_APPLICABLE;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> MAXI_ISA;
-        case '0' -> EMPLOYEE_CURRENT_YEAR;
-        case '1' -> EMPLOYER;
-        case '2' -> EMPLOYER_CURRENT_YEAR;
-        case '3' -> NON_FUND_PROTOTYPE_IRA;
-        case '4' -> NON_FUND_QUALIFIED_PLAN;
-        case '5' -> DEFINED_CONTRIBUTION_PLAN;
-        case '6' -> INDIVIDUAL_RETIREMENT_ACCOUNT;
-        case '7' -> INDIVIDUAL_RETIREMENT_ACCOUNT_ROLLOVER;
-        case '8' -> KEOGH;
-        case '9' -> PROFIT_SHARING_PLAN;
+        case 48 -> EMPLOYEE_CURRENT_YEAR;
+        case 49 -> EMPLOYER;
+        case 50 -> EMPLOYER_CURRENT_YEAR;
+        case 51 -> NON_FUND_PROTOTYPE_IRA;
+        case 52 -> NON_FUND_QUALIFIED_PLAN;
+        case 53 -> DEFINED_CONTRIBUTION_PLAN;
+        case 54 -> INDIVIDUAL_RETIREMENT_ACCOUNT;
+        case 55 -> INDIVIDUAL_RETIREMENT_ACCOUNT_ROLLOVER;
+        case 56 -> KEOGH;
+        case 57 -> PROFIT_SHARING_PLAN;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> 
+      case 50 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> TESSA;
-        case '0' -> _401K;
-        case '1' -> SELF_DIRECTED_IRA;
-        case '2' -> _403;
-        case '3' -> _457;
-        case '4' -> ROTH_IRA_24;
-        case '5' -> ROTH_IRA_25;
-        case '6' -> ROTH_CONVERSION_IRA_26;
-        case '7' -> ROTH_CONVERSION_IRA_27;
-        case '8' -> EDUCATION_IRA_28;
-        case '9' -> EDUCATION_IRA_29;
+        case 48 -> _401K;
+        case 49 -> SELF_DIRECTED_IRA;
+        case 50 -> _403;
+        case 51 -> _457;
+        case 52 -> ROTH_IRA_24;
+        case 53 -> ROTH_IRA_25;
+        case 54 -> ROTH_CONVERSION_IRA_26;
+        case 55 -> ROTH_CONVERSION_IRA_27;
+        case 56 -> EDUCATION_IRA_28;
+        case 57 -> EDUCATION_IRA_29;
         default -> throw new RuntimeException("value");
       };
-      case '3' -> MINI_CASH_ISA;
-      case '4' -> MINI_STOCKS_AND_SHARES_ISA;
-      case '5' -> MINI_INSURANCE_ISA;
-      case '6' -> CURRENT_YEAR_PAYMENT;
-      case '7' -> PRIOR_YEAR_PAYMENT;
-      case '8' -> ASSET_TRANSFER;
-      case '9' -> EMPLOYEE;
+      case 51 -> MINI_CASH_ISA;
+      case 52 -> MINI_STOCKS_AND_SHARES_ISA;
+      case 53 -> MINI_INSURANCE_ISA;
+      case 54 -> CURRENT_YEAR_PAYMENT;
+      case 55 -> PRIOR_YEAR_PAYMENT;
+      case 56 -> ASSET_TRANSFER;
+      case 57 -> EMPLOYEE;
       default -> throw new RuntimeException("value");
     };
   }

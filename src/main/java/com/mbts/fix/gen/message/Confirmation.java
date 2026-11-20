@@ -2464,6 +2464,6 @@ public class Confirmation extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

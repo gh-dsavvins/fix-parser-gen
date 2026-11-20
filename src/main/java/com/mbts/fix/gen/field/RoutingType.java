@@ -17,10 +17,10 @@ public class RoutingType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> TARGET_FIRM;
-      case '2' -> TARGET_LIST;
-      case '3' -> BLOCK_FIRM;
-      case '4' -> BLOCK_LIST;
+      case 49 -> TARGET_FIRM;
+      case 50 -> TARGET_LIST;
+      case 51 -> BLOCK_FIRM;
+      case 52 -> BLOCK_LIST;
       default -> throw new RuntimeException("value");
     };
   }

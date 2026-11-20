@@ -21,14 +21,14 @@ public class TimeInForce extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> DAY;
-      case '1' -> GOOD_TILL_CANCEL;
-      case '2' -> AT_THE_OPENING;
-      case '3' -> IMMEDIATE_OR_CANCEL;
-      case '4' -> FILL_OR_KILL;
-      case '5' -> GOOD_TILL_CROSSING;
-      case '6' -> GOOD_TILL_DATE;
-      case '7' -> AT_THE_CLOSE;
+      case 48 -> DAY;
+      case 49 -> GOOD_TILL_CANCEL;
+      case 50 -> AT_THE_OPENING;
+      case 51 -> IMMEDIATE_OR_CANCEL;
+      case 52 -> FILL_OR_KILL;
+      case 53 -> GOOD_TILL_CROSSING;
+      case 54 -> GOOD_TILL_DATE;
+      case 55 -> AT_THE_CLOSE;
       default -> throw new RuntimeException("value");
     };
   }

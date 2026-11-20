@@ -15,8 +15,8 @@ public class AssignmentMethod extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'P' -> PRORATA;
-      case 'R' -> RANDOM;
+      case 80 -> PRORATA;
+      case 82 -> RANDOM;
       default -> throw new RuntimeException("value");
     };
   }

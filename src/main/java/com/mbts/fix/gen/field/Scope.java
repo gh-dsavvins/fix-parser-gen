@@ -16,9 +16,9 @@ public class Scope extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> LOCAL;
-      case '2' -> NATIONAL;
-      case '3' -> GLOBAL;
+      case 49 -> LOCAL;
+      case 50 -> NATIONAL;
+      case 51 -> GLOBAL;
       default -> throw new RuntimeException("value");
     };
   }

@@ -25,22 +25,22 @@ public class DistribPaymentMethod extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> CREST;
-        case '0' -> BPAY;
-        case '1' -> HIGH_VALUE_CLEARING_SYSTEM;
-        case '2' -> REINVEST_IN_FUND;
+        case 48 -> BPAY;
+        case 49 -> HIGH_VALUE_CLEARING_SYSTEM;
+        case 50 -> REINVEST_IN_FUND;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> NSCC;
-      case '3' -> EUROCLEAR;
-      case '4' -> CLEARSTREAM;
-      case '5' -> CHEQUE;
-      case '6' -> TELEGRAPHIC_TRANSFER;
-      case '7' -> FEDWIRE;
-      case '8' -> DIRECT_CREDIT;
-      case '9' -> ACH_CREDIT;
+      case 50 -> NSCC;
+      case 51 -> EUROCLEAR;
+      case 52 -> CLEARSTREAM;
+      case 53 -> CHEQUE;
+      case 54 -> TELEGRAPHIC_TRANSFER;
+      case 55 -> FEDWIRE;
+      case 56 -> DIRECT_CREDIT;
+      case 57 -> ACH_CREDIT;
       default -> throw new RuntimeException("value");
     };
   }

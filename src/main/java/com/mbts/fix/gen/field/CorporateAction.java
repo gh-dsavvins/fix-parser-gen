@@ -18,11 +18,11 @@ public class CorporateAction extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> EX_DIVIDEND;
-      case 'B' -> EX_DISTRIBUTION;
-      case 'C' -> EX_RIGHTS;
-      case 'D' -> NEW;
-      case 'E' -> EX_INTEREST;
+      case 65 -> EX_DIVIDEND;
+      case 66 -> EX_DISTRIBUTION;
+      case 67 -> EX_RIGHTS;
+      case 68 -> NEW;
+      case 69 -> EX_INTEREST;
       default -> throw new RuntimeException("value");
     };
   }

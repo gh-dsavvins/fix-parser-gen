@@ -16,9 +16,9 @@ public class TradSesMethod extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ELECTRONIC;
-      case '2' -> OPEN_OUTCRY;
-      case '3' -> TWO_PARTY;
+      case 49 -> ELECTRONIC;
+      case 50 -> OPEN_OUTCRY;
+      case 51 -> TWO_PARTY;
       default -> throw new RuntimeException("value");
     };
   }

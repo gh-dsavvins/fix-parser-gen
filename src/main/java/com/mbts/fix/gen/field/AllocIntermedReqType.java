@@ -19,12 +19,12 @@ public class AllocIntermedReqType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> PENDING_ACCEPT;
-      case '2' -> PENDING_RELEASE;
-      case '3' -> PENDING_REVERSAL;
-      case '4' -> ACCEPT;
-      case '5' -> BLOCK_LEVEL_REJECT;
-      case '6' -> ACCOUNT_LEVEL_REJECT;
+      case 49 -> PENDING_ACCEPT;
+      case 50 -> PENDING_RELEASE;
+      case 51 -> PENDING_REVERSAL;
+      case 52 -> ACCEPT;
+      case 53 -> BLOCK_LEVEL_REJECT;
+      case 54 -> ACCOUNT_LEVEL_REJECT;
       default -> throw new RuntimeException("value");
     };
   }

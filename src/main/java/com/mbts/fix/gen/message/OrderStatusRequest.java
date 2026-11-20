@@ -1333,6 +1333,6 @@ public class OrderStatusRequest extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

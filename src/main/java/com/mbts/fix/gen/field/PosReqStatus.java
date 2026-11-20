@@ -16,9 +16,9 @@ public class PosReqStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> COMPLETED;
-      case '1' -> COMPLETED_WITH_WARNINGS;
-      case '2' -> REJECTED;
+      case 48 -> COMPLETED;
+      case 49 -> COMPLETED_WITH_WARNINGS;
+      case 50 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

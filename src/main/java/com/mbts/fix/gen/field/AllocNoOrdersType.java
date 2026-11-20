@@ -15,8 +15,8 @@ public class AllocNoOrdersType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NOT_SPECIFIED;
-      case '1' -> EXPLICIT_LIST_PROVIDED;
+      case 48 -> NOT_SPECIFIED;
+      case 49 -> EXPLICIT_LIST_PROVIDED;
       default -> throw new RuntimeException("value");
     };
   }

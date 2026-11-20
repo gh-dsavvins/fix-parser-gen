@@ -22,15 +22,15 @@ public class QuoteCondition extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> OPEN;
-      case 'B' -> CLOSED;
-      case 'C' -> EXCHANGE_BEST;
-      case 'D' -> CONSOLIDATED_BEST;
-      case 'E' -> LOCKED;
-      case 'F' -> CROSSED;
-      case 'G' -> DEPTH;
-      case 'H' -> FAST_TRADING;
-      case 'I' -> NON_FIRM;
+      case 65 -> OPEN;
+      case 66 -> CLOSED;
+      case 67 -> EXCHANGE_BEST;
+      case 68 -> CONSOLIDATED_BEST;
+      case 69 -> LOCKED;
+      case 70 -> CROSSED;
+      case 71 -> DEPTH;
+      case 72 -> FAST_TRADING;
+      case 73 -> NON_FIRM;
       default -> throw new RuntimeException("value");
     };
   }

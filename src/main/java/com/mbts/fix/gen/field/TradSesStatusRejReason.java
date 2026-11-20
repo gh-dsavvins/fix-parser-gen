@@ -15,8 +15,8 @@ public class TradSesStatusRejReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> UNKNOWN_OR_INVALID_TRADINGSESSIONID;
-      case '9' -> OTHER;
+      case 49 -> UNKNOWN_OR_INVALID_TRADINGSESSIONID;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

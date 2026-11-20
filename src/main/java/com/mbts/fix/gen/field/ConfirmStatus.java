@@ -18,11 +18,11 @@ public class ConfirmStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> RECEIVED;
-      case '2' -> MISMATCHED_ACCOUNT;
-      case '3' -> MISSING_SETTLEMENT_INSTRUCTIONS;
-      case '4' -> CONFIRMED;
-      case '5' -> REQUEST_REJECTED;
+      case 49 -> RECEIVED;
+      case 50 -> MISMATCHED_ACCOUNT;
+      case 51 -> MISSING_SETTLEMENT_INSTRUCTIONS;
+      case 52 -> CONFIRMED;
+      case 53 -> REQUEST_REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

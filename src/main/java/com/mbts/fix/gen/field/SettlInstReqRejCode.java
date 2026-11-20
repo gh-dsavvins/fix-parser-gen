@@ -17,10 +17,10 @@ public class SettlInstReqRejCode extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNABLE_TO_PROCESS_REQUEST;
-      case '1' -> UNKNOWN_ACCOUNT;
-      case '2' -> NO_MATCHING_SETTLEMENT_INSTRUCTIONS_FOUND;
-      case '9' -> OTHER;
+      case 48 -> UNABLE_TO_PROCESS_REQUEST;
+      case 49 -> UNKNOWN_ACCOUNT;
+      case 50 -> NO_MATCHING_SETTLEMENT_INSTRUCTIONS_FOUND;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

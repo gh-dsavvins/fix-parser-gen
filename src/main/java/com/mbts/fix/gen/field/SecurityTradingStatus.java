@@ -35,36 +35,36 @@ public class SecurityTradingStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> OPENING_DELAY;
-        case '0' -> MARKET_ON_CLOSE_IMBALANCE_SELL;
-        case '2' -> NO_MARKET_IMBALANCE;
-        case '3' -> NO_MARKET_ON_CLOSE_IMBALANCE;
-        case '4' -> ITS_PRE_OPENING;
-        case '5' -> NEW_PRICE_INDICATION;
-        case '6' -> TRADE_DISSEMINATION_TIME;
-        case '7' -> READY_TO_TRADE;
-        case '8' -> NOT_AVAILABLE_FOR_TRADING;
-        case '9' -> NOT_TRADED_ON_THIS_MARKET;
+        case 48 -> MARKET_ON_CLOSE_IMBALANCE_SELL;
+        case 50 -> NO_MARKET_IMBALANCE;
+        case 51 -> NO_MARKET_ON_CLOSE_IMBALANCE;
+        case 52 -> ITS_PRE_OPENING;
+        case 53 -> NEW_PRICE_INDICATION;
+        case 54 -> TRADE_DISSEMINATION_TIME;
+        case 55 -> READY_TO_TRADE;
+        case 56 -> NOT_AVAILABLE_FOR_TRADING;
+        case 57 -> NOT_TRADED_ON_THIS_MARKET;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> 
+      case 50 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> TRADING_HALT;
-        case '0' -> UNKNOWN_OR_INVALID;
-        case '1' -> PRE_OPEN;
-        case '2' -> OPENING_ROTATION;
-        case '3' -> FAST_MARKET;
+        case 48 -> UNKNOWN_OR_INVALID;
+        case 49 -> PRE_OPEN;
+        case 50 -> OPENING_ROTATION;
+        case 51 -> FAST_MARKET;
         default -> throw new RuntimeException("value");
       };
-      case '3' -> RESUME;
-      case '4' -> NO_OPEN_NO_RESUME;
-      case '5' -> PRICE_INDICATION;
-      case '6' -> TRADING_RANGE_INDICATION;
-      case '7' -> MARKET_IMBALANCE_BUY;
-      case '8' -> MARKET_IMBALANCE_SELL;
-      case '9' -> MARKET_ON_CLOSE_IMBALANCE_BUY;
+      case 51 -> RESUME;
+      case 52 -> NO_OPEN_NO_RESUME;
+      case 53 -> PRICE_INDICATION;
+      case 54 -> TRADING_RANGE_INDICATION;
+      case 55 -> MARKET_IMBALANCE_BUY;
+      case 56 -> MARKET_IMBALANCE_SELL;
+      case 57 -> MARKET_ON_CLOSE_IMBALANCE_BUY;
       default -> throw new RuntimeException("value");
     };
   }

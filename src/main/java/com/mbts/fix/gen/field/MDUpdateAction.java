@@ -16,9 +16,9 @@ public class MDUpdateAction extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NEW;
-      case '1' -> CHANGE;
-      case '2' -> DELETE;
+      case 48 -> NEW;
+      case 49 -> CHANGE;
+      case 50 -> DELETE;
       default -> throw new RuntimeException("value");
     };
   }

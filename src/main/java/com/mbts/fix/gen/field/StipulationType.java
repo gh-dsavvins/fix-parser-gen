@@ -63,45 +63,45 @@ public class StipulationType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> 
+      case 65 -> 
       switch(bytes[valBeg + 1]) {
-        case 'M' -> AMT;
-        case 'U' -> AUTO_REINVESTMENT_AT_RATE_OR_BETTER;
+        case 77 -> AMT;
+        case 85 -> AUTO_REINVESTMENT_AT_RATE_OR_BETTER;
         default -> throw new RuntimeException("value");
       };
-      case 'B' -> 
+      case 66 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> BANK_QUALIFIED;
-        case 'G' -> BARGAIN_CONDITIONS_SEE;
+        case 65 -> BANK_QUALIFIED;
+        case 71 -> BARGAIN_CONDITIONS_SEE;
         default -> throw new RuntimeException("value");
       };
-      case 'C' -> 
+      case 67 -> 
       switch(bytes[valBeg + 1]) {
-        case 'O' -> COUPON_RANGE;
-        case 'U' -> 
+        case 79 -> COUPON_RANGE;
+        case 85 -> 
         switch(bytes[valBeg + 2]) {
-          case 'R' -> ISO_CURRENCY_CODE;
-          case 'S' -> CUSTOM_START_END_DATE;
+          case 82 -> ISO_CURRENCY_CODE;
+          case 83 -> CUSTOM_START_END_DATE;
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'G' -> GEOGRAPHICS_AND_RANGE;
-      case 'H' -> VALUATION_DISCOUNT;
-      case 'I' -> 
+      case 71 -> GEOGRAPHICS_AND_RANGE;
+      case 72 -> VALUATION_DISCOUNT;
+      case 73 -> 
       switch(bytes[valBeg + 1]) {
-        case 'N' -> INSURED;
-        case 'S' -> 
+        case 78 -> INSURED;
+        case 83 -> 
         switch(bytes[valBeg + 2]) {
-          case 'S' -> 
+          case 83 -> 
           switch(bytes[valBeg + 3]) {
-            case 'U' -> 
+            case 85 -> 
             switch(bytes[valBeg + 4]) {
-              case 'E' -> 
+              case 69 -> 
               switch(bytes[valBeg + 5]) {
                 case '' -> YEAR_OR_YEAR_MONTH_OF_ISSUE;
-                case 'R' -> ISSUERS_TICKER;
-                case 'S' -> ISSUE_SIZE_RANGE;
+                case 82 -> ISSUERS_TICKER;
+                case 83 -> ISSUE_SIZE_RANGE;
                 default -> throw new RuntimeException("value");
               };
               default -> throw new RuntimeException("value");
@@ -112,123 +112,123 @@ public class StipulationType extends StringRef {
         };
         default -> throw new RuntimeException("value");
       };
-      case 'L' -> 
+      case 76 -> 
       switch(bytes[valBeg + 1]) {
-        case 'O' -> 
+        case 79 -> 
         switch(bytes[valBeg + 2]) {
-          case 'O' -> LOOKBACK_DAYS;
-          case 'T' -> 
+          case 79 -> LOOKBACK_DAYS;
+          case 84 -> 
           switch(bytes[valBeg + 3]) {
             case '' -> EXPLICIT_LOT_IDENTIFIER;
-            case 'V' -> LOT_VARIANCE;
+            case 86 -> LOT_VARIANCE;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'M' -> 
+      case 77 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> 
+        case 65 -> 
         switch(bytes[valBeg + 2]) {
-          case 'T' -> 
+          case 84 -> 
           switch(bytes[valBeg + 3]) {
             case '' -> MATURITY_YEAR_AND_MONTH;
-            case 'U' -> MATURITY_RANGE;
+            case 85 -> MATURITY_RANGE;
             default -> throw new RuntimeException("value");
           };
-          case 'X' -> MAXIMUM_SUBSTITUTIONS;
+          case 88 -> MAXIMUM_SUBSTITUTIONS;
           default -> throw new RuntimeException("value");
         };
-        case 'I' -> 
+        case 73 -> 
         switch(bytes[valBeg + 2]) {
-          case 'N' -> 
+          case 78 -> 
           switch(bytes[valBeg + 3]) {
-            case 'D' -> MINIMUM_DENOMINATION;
-            case 'I' -> MINIMUM_INCREMENT;
-            case 'Q' -> MINIMUM_QUANTITY;
+            case 68 -> MINIMUM_DENOMINATION;
+            case 73 -> MINIMUM_INCREMENT;
+            case 81 -> MINIMUM_QUANTITY;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'P' -> 
+      case 80 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> PAYMENT_FREQUENCY_CALENDAR;
-        case 'I' -> NUMBER_OF_PIECES;
-        case 'M' -> POOLS_MAXIMUM;
-        case 'P' -> 
+        case 65 -> PAYMENT_FREQUENCY_CALENDAR;
+        case 73 -> NUMBER_OF_PIECES;
+        case 77 -> POOLS_MAXIMUM;
+        case 80 -> 
         switch(bytes[valBeg + 2]) {
-          case 'L' -> POOLS_PER_LOT;
-          case 'M' -> POOLS_PER_MILLION;
-          case 'T' -> POOLS_PER_TRADE;
+          case 76 -> POOLS_PER_LOT;
+          case 77 -> POOLS_PER_MILLION;
+          case 84 -> POOLS_PER_TRADE;
           default -> throw new RuntimeException("value");
         };
-        case 'R' -> 
+        case 82 -> 
         switch(bytes[valBeg + 2]) {
-          case 'I' -> 
+          case 73 -> 
           switch(bytes[valBeg + 3]) {
-            case 'C' -> 
+            case 67 -> 
             switch(bytes[valBeg + 4]) {
-              case 'E' -> 
+              case 69 -> 
               switch(bytes[valBeg + 5]) {
                 case '' -> PRICE_RANGE;
-                case 'F' -> PRICING_FREQUENCY;
+                case 70 -> PRICING_FREQUENCY;
                 default -> throw new RuntimeException("value");
               };
               default -> throw new RuntimeException("value");
             };
             default -> throw new RuntimeException("value");
           };
-          case 'O' -> 
+          case 79 -> 
           switch(bytes[valBeg + 3]) {
-            case 'D' -> PRODUCTION_YEAR;
-            case 'T' -> CALL_PROTECTION;
+            case 68 -> PRODUCTION_YEAR;
+            case 84 -> CALL_PROTECTION;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
-        case 'U' -> PURPOSE;
-        case 'X' -> BENCHMARK_PRICE_SOURCE;
+        case 85 -> PURPOSE;
+        case 88 -> BENCHMARK_PRICE_SOURCE;
         default -> throw new RuntimeException("value");
       };
-      case 'R' -> 
+      case 82 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> RATING_SOURCE_AND_RANGE;
-        case 'E' -> 
+        case 65 -> RATING_SOURCE_AND_RANGE;
+        case 69 -> 
         switch(bytes[valBeg + 2]) {
-          case 'D' -> TYPE_OF_REDEMPTION_VALUES_ARE_NONCALLABLE_CALLABLE_PREFUNDED_ESCROWEDTOMATURITY_PUTABLE_CONVERTIBLE;
-          case 'S' -> RESTRICTED;
+          case 68 -> TYPE_OF_REDEMPTION_VALUES_ARE_NONCALLABLE_CALLABLE_PREFUNDED_ESCROWEDTOMATURITY_PUTABLE_CONVERTIBLE;
+          case 83 -> RESTRICTED;
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'S' -> 
+      case 83 -> 
       switch(bytes[valBeg + 1]) {
-        case 'E' -> 
+        case 69 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> 
+          case 67 -> 
           switch(bytes[valBeg + 3]) {
-            case 'T' -> 
+            case 84 -> 
             switch(bytes[valBeg + 4]) {
-              case 'O' -> MARKET_SECTOR;
-              case 'Y' -> SECURITYTYPE_INCLUDED_OR_EXCLUDED;
+              case 79 -> MARKET_SECTOR;
+              case 89 -> SECURITYTYPE_INCLUDED_OR_EXCLUDED;
               default -> throw new RuntimeException("value");
             };
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
-        case 'T' -> STRUCTURE;
-        case 'U' -> 
+        case 84 -> STRUCTURE;
+        case 85 -> 
         switch(bytes[valBeg + 2]) {
-          case 'B' -> 
+          case 66 -> 
           switch(bytes[valBeg + 3]) {
-            case 'S' -> 
+            case 83 -> 
             switch(bytes[valBeg + 4]) {
-              case 'F' -> SUBSTITUTIONS_FREQUENCY;
-              case 'L' -> SUBSTITUTIONS_LEFT;
+              case 70 -> SUBSTITUTIONS_FREQUENCY;
+              case 76 -> SUBSTITUTIONS_LEFT;
               default -> throw new RuntimeException("value");
             };
             default -> throw new RuntimeException("value");
@@ -237,30 +237,30 @@ public class StipulationType extends StringRef {
         };
         default -> throw new RuntimeException("value");
       };
-      case 'T' -> 
+      case 84 -> 
       switch(bytes[valBeg + 1]) {
-        case 'E' -> FREEFORM_TEXT;
-        case 'R' -> TRADE_VARIANCE;
+        case 69 -> FREEFORM_TEXT;
+        case 82 -> TRADE_VARIANCE;
         default -> throw new RuntimeException("value");
       };
-      case 'W' -> 
+      case 87 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> 
+        case 65 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> WEIGHTED_AVERAGE_COUPONVALUE_IN_PERCENT;
-          case 'L' -> 
+          case 67 -> WEIGHTED_AVERAGE_COUPONVALUE_IN_PERCENT;
+          case 76 -> 
           switch(bytes[valBeg + 3]) {
             case '' -> WEIGHTED_AVERAGE_LIFE_COUPON_VALUE_IN_PERCENT;
-            case 'A' -> WEIGHTED_AVERAGE_LOAN_AGE_VALUE_IN_MONTHS;
+            case 65 -> WEIGHTED_AVERAGE_LOAN_AGE_VALUE_IN_MONTHS;
             default -> throw new RuntimeException("value");
           };
-          case 'M' -> WEIGHTED_AVERAGE_MATURITY_VALUE_IN_MONTHS;
+          case 77 -> WEIGHTED_AVERAGE_MATURITY_VALUE_IN_MONTHS;
           default -> throw new RuntimeException("value");
         };
-        case 'H' -> WHOLE_POOL;
+        case 72 -> WHOLE_POOL;
         default -> throw new RuntimeException("value");
       };
-      case 'Y' -> YIELD_RANGE;
+      case 89 -> YIELD_RANGE;
       default -> throw new RuntimeException("value");
     };
   }

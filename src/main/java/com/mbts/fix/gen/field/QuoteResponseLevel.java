@@ -16,9 +16,9 @@ public class QuoteResponseLevel extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NO_ACKNOWLEDGEMENT;
-      case '1' -> ACKNOWLEDGE_ONLY_NEGATIVE_OR_ERRONEOUS_QUOTES;
-      case '2' -> ACKNOWLEDGE_EACH_QUOTE_MESSAGES;
+      case 48 -> NO_ACKNOWLEDGEMENT;
+      case 49 -> ACKNOWLEDGE_ONLY_NEGATIVE_OR_ERRONEOUS_QUOTES;
+      case 50 -> ACKNOWLEDGE_EACH_QUOTE_MESSAGES;
       default -> throw new RuntimeException("value");
     };
   }

@@ -21,14 +21,14 @@ public class CollAsgnReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> INITIAL;
-      case '1' -> SCHEDULED;
-      case '2' -> TIME_WARNING;
-      case '3' -> MARGIN_DEFICIENCY;
-      case '4' -> MARGIN_EXCESS;
-      case '5' -> FORWARD_COLLATERAL_DEMAND;
-      case '6' -> EVENT_OF_DEFAULT;
-      case '7' -> ADVERSE_TAX_EVENT;
+      case 48 -> INITIAL;
+      case 49 -> SCHEDULED;
+      case 50 -> TIME_WARNING;
+      case 51 -> MARGIN_DEFICIENCY;
+      case 52 -> MARGIN_EXCESS;
+      case 53 -> FORWARD_COLLATERAL_DEMAND;
+      case 54 -> EVENT_OF_DEFAULT;
+      case 55 -> ADVERSE_TAX_EVENT;
       default -> throw new RuntimeException("value");
     };
   }

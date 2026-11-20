@@ -15,8 +15,8 @@ public class DlvyInstType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'C' -> CASH;
-      case 'S' -> SECURITIES;
+      case 67 -> CASH;
+      case 83 -> SECURITIES;
       default -> throw new RuntimeException("value");
     };
   }

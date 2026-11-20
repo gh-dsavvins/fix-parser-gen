@@ -16,9 +16,9 @@ public class OwnershipType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '2' -> JOINT_TRUSTEES;
-      case 'J' -> JOINT_INVESTORS;
-      case 'T' -> TENANTS_IN_COMMON;
+      case 50 -> JOINT_TRUSTEES;
+      case 74 -> JOINT_INVESTORS;
+      case 84 -> TENANTS_IN_COMMON;
       default -> throw new RuntimeException("value");
     };
   }

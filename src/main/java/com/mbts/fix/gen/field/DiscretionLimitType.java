@@ -16,9 +16,9 @@ public class DiscretionLimitType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> OR_BETTER;
-      case '1' -> STRICT_LIMIT_IS_A_STRICT_LIMIT;
-      case '2' -> OR_WORSE_FOR_A_BUY_THE_DISCRETION_PRICE_IS_A_MINIMUM_AND_FOR_A_SELL_THE_DISCRETION_PRICE_IS_A_MAXIMUM;
+      case 48 -> OR_BETTER;
+      case 49 -> STRICT_LIMIT_IS_A_STRICT_LIMIT;
+      case 50 -> OR_WORSE_FOR_A_BUY_THE_DISCRETION_PRICE_IS_A_MINIMUM_AND_FOR_A_SELL_THE_DISCRETION_PRICE_IS_A_MAXIMUM;
       default -> throw new RuntimeException("value");
     };
   }

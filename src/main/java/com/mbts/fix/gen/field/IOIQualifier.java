@@ -31,24 +31,24 @@ public class IOIQualifier extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> ALL_OR_NONE;
-      case 'B' -> MARKET_ON_CLOSE;
-      case 'C' -> AT_THE_CLOSE;
-      case 'D' -> VWAP;
-      case 'I' -> IN_TOUCH_WITH;
-      case 'L' -> LIMIT;
-      case 'M' -> MORE_BEHIND;
-      case 'O' -> AT_THE_OPEN;
-      case 'P' -> TAKING_A_POSITION;
-      case 'Q' -> AT_THE_MARKET;
-      case 'R' -> READY_TO_TRADE;
-      case 'S' -> PORTFOLIO_SHOWN;
-      case 'T' -> THROUGH_THE_DAY;
-      case 'V' -> VERSUS;
-      case 'W' -> INDICATION;
-      case 'X' -> CROSSING_OPPORTUNITY;
-      case 'Y' -> AT_THE_MIDPOINT;
-      case 'Z' -> PRE_OPEN;
+      case 65 -> ALL_OR_NONE;
+      case 66 -> MARKET_ON_CLOSE;
+      case 67 -> AT_THE_CLOSE;
+      case 68 -> VWAP;
+      case 73 -> IN_TOUCH_WITH;
+      case 76 -> LIMIT;
+      case 77 -> MORE_BEHIND;
+      case 79 -> AT_THE_OPEN;
+      case 80 -> TAKING_A_POSITION;
+      case 81 -> AT_THE_MARKET;
+      case 82 -> READY_TO_TRADE;
+      case 83 -> PORTFOLIO_SHOWN;
+      case 84 -> THROUGH_THE_DAY;
+      case 86 -> VERSUS;
+      case 87 -> INDICATION;
+      case 88 -> CROSSING_OPPORTUNITY;
+      case 89 -> AT_THE_MIDPOINT;
+      case 90 -> PRE_OPEN;
       default -> throw new RuntimeException("value");
     };
   }

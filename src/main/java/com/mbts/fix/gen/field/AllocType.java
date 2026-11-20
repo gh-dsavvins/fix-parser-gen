@@ -18,11 +18,11 @@ public class AllocType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> CALCULATED;
-      case '2' -> PRELIMINARY;
-      case '5' -> READY_TO_BOOK;
-      case '7' -> WAREHOUSE_INSTRUCTION;
-      case '8' -> REQUEST_TO_INTERMEDIARY;
+      case 49 -> CALCULATED;
+      case 50 -> PRELIMINARY;
+      case 53 -> READY_TO_BOOK;
+      case 55 -> WAREHOUSE_INSTRUCTION;
+      case 56 -> REQUEST_TO_INTERMEDIARY;
       default -> throw new RuntimeException("value");
     };
   }

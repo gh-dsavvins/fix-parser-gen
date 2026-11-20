@@ -16,9 +16,9 @@ public class RoundingDirection extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ROUND_TO_NEAREST;
-      case '1' -> ROUND_DOWN;
-      case '2' -> ROUND_UP;
+      case 48 -> ROUND_TO_NEAREST;
+      case 49 -> ROUND_DOWN;
+      case 50 -> ROUND_UP;
       default -> throw new RuntimeException("value");
     };
   }

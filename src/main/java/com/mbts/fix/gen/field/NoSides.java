@@ -15,8 +15,8 @@ public class NoSides extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ONE_SIDE;
-      case '2' -> BOTH_SIDES;
+      case 49 -> ONE_SIDE;
+      case 50 -> BOTH_SIDES;
       default -> throw new RuntimeException("value");
     };
   }

@@ -18,11 +18,11 @@ public class CollInquiryStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ACCEPTED;
-      case '1' -> ACCEPTED_WITH_WARNINGS;
-      case '2' -> COMPLETED;
-      case '3' -> COMPLETED_WITH_WARNINGS;
-      case '4' -> REJECTED;
+      case 48 -> ACCEPTED;
+      case 49 -> ACCEPTED_WITH_WARNINGS;
+      case 50 -> COMPLETED;
+      case 51 -> COMPLETED_WITH_WARNINGS;
+      case 52 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

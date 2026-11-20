@@ -16,9 +16,9 @@ public class Urgency extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NORMAL;
-      case '1' -> FLASH;
-      case '2' -> BACKGROUND;
+      case 48 -> NORMAL;
+      case 49 -> FLASH;
+      case 50 -> BACKGROUND;
       default -> throw new RuntimeException("value");
     };
   }

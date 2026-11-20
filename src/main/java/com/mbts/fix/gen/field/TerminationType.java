@@ -17,10 +17,10 @@ public class TerminationType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> OVERNIGHT;
-      case '2' -> TERM;
-      case '3' -> FLEXIBLE;
-      case '4' -> OPEN;
+      case 49 -> OVERNIGHT;
+      case 50 -> TERM;
+      case 51 -> FLEXIBLE;
+      case 52 -> OPEN;
       default -> throw new RuntimeException("value");
     };
   }

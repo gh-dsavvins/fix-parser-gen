@@ -17,10 +17,10 @@ public class NetworkRequestType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> SNAPSHOT;
-      case '2' -> SUBSCRIBE;
-      case '4' -> STOP_SUBSCRIBING;
-      case '8' -> LEVEL_OF_DETAIL_THEN_NOCOMPIDS_BECOMES_REQUIRED;
+      case 49 -> SNAPSHOT;
+      case 50 -> SUBSCRIBE;
+      case 52 -> STOP_SUBSCRIBING;
+      case 56 -> LEVEL_OF_DETAIL_THEN_NOCOMPIDS_BECOMES_REQUIRED;
       default -> throw new RuntimeException("value");
     };
   }

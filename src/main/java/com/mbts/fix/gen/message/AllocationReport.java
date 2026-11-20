@@ -2678,6 +2678,6 @@ public class AllocationReport extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

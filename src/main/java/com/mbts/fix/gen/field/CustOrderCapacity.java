@@ -17,10 +17,10 @@ public class CustOrderCapacity extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> MEMBER_TRADING_FOR_THEIR_OWN_ACCOUNT;
-      case '2' -> CLEARING_FIRM_TRADING_FOR_ITS_PROPRIETARY_ACCOUNT;
-      case '3' -> MEMBER_TRADING_FOR_ANOTHER_MEMBER;
-      case '4' -> ALL_OTHER;
+      case 49 -> MEMBER_TRADING_FOR_THEIR_OWN_ACCOUNT;
+      case 50 -> CLEARING_FIRM_TRADING_FOR_ITS_PROPRIETARY_ACCOUNT;
+      case 51 -> MEMBER_TRADING_FOR_ANOTHER_MEMBER;
+      case 52 -> ALL_OTHER;
       default -> throw new RuntimeException("value");
     };
   }

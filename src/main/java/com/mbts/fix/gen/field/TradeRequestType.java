@@ -18,11 +18,11 @@ public class TradeRequestType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ALL_TRADES;
-      case '1' -> MATCHED_TRADES_MATCHING_CRITERIA_PROVIDED_ON_REQUEST;
-      case '2' -> UNMATCHED_TRADES_THAT_MATCH_CRITERIA;
-      case '3' -> UNREPORTED_TRADES_THAT_MATCH_CRITERIA;
-      case '4' -> ADVISORIES_THAT_MATCH_CRITERIA;
+      case 48 -> ALL_TRADES;
+      case 49 -> MATCHED_TRADES_MATCHING_CRITERIA_PROVIDED_ON_REQUEST;
+      case 50 -> UNMATCHED_TRADES_THAT_MATCH_CRITERIA;
+      case 51 -> UNREPORTED_TRADES_THAT_MATCH_CRITERIA;
+      case 52 -> ADVISORIES_THAT_MATCH_CRITERIA;
       default -> throw new RuntimeException("value");
     };
   }

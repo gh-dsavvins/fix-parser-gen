@@ -20,13 +20,13 @@ public class TradSesStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNKNOWN;
-      case '1' -> HALTED;
-      case '2' -> OPEN;
-      case '3' -> CLOSED;
-      case '4' -> PRE_OPEN;
-      case '5' -> PRE_CLOSE;
-      case '6' -> REQUEST_REJECTED;
+      case 48 -> UNKNOWN;
+      case 49 -> HALTED;
+      case 50 -> OPEN;
+      case 51 -> CLOSED;
+      case 52 -> PRE_OPEN;
+      case 53 -> PRE_CLOSE;
+      case 54 -> REQUEST_REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

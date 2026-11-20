@@ -16,9 +16,9 @@ public class BidType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> NON_DISCLOSED_STYLE;
-      case '2' -> DISCLOSED_STYLE;
-      case '3' -> NO_BIDDING_PROCESS;
+      case 49 -> NON_DISCLOSED_STYLE;
+      case 50 -> DISCLOSED_STYLE;
+      case 51 -> NO_BIDDING_PROCESS;
       default -> throw new RuntimeException("value");
     };
   }

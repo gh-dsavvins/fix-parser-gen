@@ -16,9 +16,9 @@ public class SettlInstSource extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> BROKERS_INSTRUCTIONS;
-      case '2' -> INSTITUTIONS_INSTRUCTIONS;
-      case '3' -> INVESTOR;
+      case 49 -> BROKERS_INSTRUCTIONS;
+      case 50 -> INSTITUTIONS_INSTRUCTIONS;
+      case 51 -> INVESTOR;
       default -> throw new RuntimeException("value");
     };
   }

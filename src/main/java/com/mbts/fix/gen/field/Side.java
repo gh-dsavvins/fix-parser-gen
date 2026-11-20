@@ -29,22 +29,22 @@ public class Side extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> BUY;
-      case '2' -> SELL;
-      case '3' -> BUY_MINUS;
-      case '4' -> SELL_PLUS;
-      case '5' -> SELL_SHORT;
-      case '6' -> SELL_SHORT_EXEMPT;
-      case '7' -> UNDISCLOSED;
-      case '8' -> CROSS;
-      case '9' -> CROSS_SHORT;
-      case 'A' -> CROSS_SHORT_EXEMPT;
-      case 'B' -> AS_DEFINED;
-      case 'C' -> OPPOSITE;
-      case 'D' -> SUBSCRIBE;
-      case 'E' -> REDEEM;
-      case 'F' -> LEND;
-      case 'G' -> BORROW;
+      case 49 -> BUY;
+      case 50 -> SELL;
+      case 51 -> BUY_MINUS;
+      case 52 -> SELL_PLUS;
+      case 53 -> SELL_SHORT;
+      case 54 -> SELL_SHORT_EXEMPT;
+      case 55 -> UNDISCLOSED;
+      case 56 -> CROSS;
+      case 57 -> CROSS_SHORT;
+      case 65 -> CROSS_SHORT_EXEMPT;
+      case 66 -> AS_DEFINED;
+      case 67 -> OPPOSITE;
+      case 68 -> SUBSCRIBE;
+      case 69 -> REDEEM;
+      case 70 -> LEND;
+      case 71 -> BORROW;
       default -> throw new RuntimeException("value");
     };
   }

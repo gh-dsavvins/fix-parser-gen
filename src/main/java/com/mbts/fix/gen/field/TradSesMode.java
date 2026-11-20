@@ -16,9 +16,9 @@ public class TradSesMode extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> TESTING;
-      case '2' -> SIMULATED;
-      case '3' -> PRODUCTION;
+      case 49 -> TESTING;
+      case 50 -> SIMULATED;
+      case 51 -> PRODUCTION;
       default -> throw new RuntimeException("value");
     };
   }

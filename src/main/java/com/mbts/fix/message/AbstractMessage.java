@@ -169,8 +169,12 @@ public abstract class AbstractMessage extends AbstractByteRef implements Message
     StringRef aField = stringRefPool.next();
     aField.tag = unknownTag();
     aField.fldBeg = ix;
-    aField.valBeg = ix + 2;
-    aField.valLim = fieldEnd(bytes, ix + 2);
+    int eq = ix;
+    while (bytes[eq] != '=') {
+      eq++;
+    }
+    aField.valBeg = eq + 1;
+    aField.valLim = fieldEnd(bytes, eq);
     aField.version = version;
     return aField;
   }

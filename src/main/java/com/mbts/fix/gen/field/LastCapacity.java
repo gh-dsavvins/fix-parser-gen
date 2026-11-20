@@ -17,10 +17,10 @@ public class LastCapacity extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> AGENT;
-      case '2' -> CROSS_AS_AGENT;
-      case '3' -> CROSS_AS_PRINCIPAL;
-      case '4' -> PRINCIPAL;
+      case 49 -> AGENT;
+      case 50 -> CROSS_AS_AGENT;
+      case 51 -> CROSS_AS_PRINCIPAL;
+      case 52 -> PRINCIPAL;
       default -> throw new RuntimeException("value");
     };
   }

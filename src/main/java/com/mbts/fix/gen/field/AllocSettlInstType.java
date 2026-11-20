@@ -18,11 +18,11 @@ public class AllocSettlInstType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> USE_DEFAULT_INSTRUCTIONS;
-      case '1' -> DERIVE_FROM_PARAMETERS_PROVIDED;
-      case '2' -> FULL_DETAILS_PROVIDED;
-      case '3' -> SSI_DB_IDS_PROVIDED;
-      case '4' -> PHONE_FOR_INSTRUCTIONS;
+      case 48 -> USE_DEFAULT_INSTRUCTIONS;
+      case 49 -> DERIVE_FROM_PARAMETERS_PROVIDED;
+      case 50 -> FULL_DETAILS_PROVIDED;
+      case 51 -> SSI_DB_IDS_PROVIDED;
+      case 52 -> PHONE_FOR_INSTRUCTIONS;
       default -> throw new RuntimeException("value");
     };
   }

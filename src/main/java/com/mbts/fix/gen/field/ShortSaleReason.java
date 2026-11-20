@@ -19,12 +19,12 @@ public class ShortSaleReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> DEALER_SOLD_SHORT;
-      case '1' -> DEALER_SOLD_SHORT_EXEMPT;
-      case '2' -> SELLING_CUSTOMER_SOLD_SHORT;
-      case '3' -> SELLING_CUSTOMER_SOLD_SHORT_EXEMPT;
-      case '4' -> QUALIFED_SERVICE_REPRESENTATIVE;
-      case '5' -> QSR_OR_AGU_CONTRA_SIDE_SOLD_SHORT_EXEMPT;
+      case 48 -> DEALER_SOLD_SHORT;
+      case 49 -> DEALER_SOLD_SHORT_EXEMPT;
+      case 50 -> SELLING_CUSTOMER_SOLD_SHORT;
+      case 51 -> SELLING_CUSTOMER_SOLD_SHORT_EXEMPT;
+      case 52 -> QUALIFED_SERVICE_REPRESENTATIVE;
+      case 53 -> QSR_OR_AGU_CONTRA_SIDE_SOLD_SHORT_EXEMPT;
       default -> throw new RuntimeException("value");
     };
   }

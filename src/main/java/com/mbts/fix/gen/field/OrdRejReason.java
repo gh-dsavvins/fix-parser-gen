@@ -29,28 +29,28 @@ public class OrdRejReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> BROKER;
-      case '1' -> 
+      case 48 -> BROKER;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> UNKNOWN_SYMBOL;
-        case '0' -> INVALID_INVESTOR_ID;
-        case '1' -> UNSUPPORTED_ORDER_CHARACTERISTIC12_SURVEILLENCE_OPTION;
-        case '3' -> INCORRECT_QUANTITY;
-        case '4' -> INCORRECT_ALLOCATED_QUANTITY;
-        case '5' -> UNKNOWN_ACCOUNT;
+        case 48 -> INVALID_INVESTOR_ID;
+        case 49 -> UNSUPPORTED_ORDER_CHARACTERISTIC12_SURVEILLENCE_OPTION;
+        case 51 -> INCORRECT_QUANTITY;
+        case 52 -> INCORRECT_ALLOCATED_QUANTITY;
+        case 53 -> UNKNOWN_ACCOUNT;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> EXCHANGE_CLOSED;
-      case '3' -> ORDER_EXCEEDS_LIMIT;
-      case '4' -> TOO_LATE_TO_ENTER;
-      case '5' -> UNKNOWN_ORDER;
-      case '6' -> DUPLICATE_ORDER;
-      case '7' -> DUPLICATE_OF_A_VERBALLY_COMMUNICATED_ORDER;
-      case '8' -> STALE_ORDER;
-      case '9' -> 
+      case 50 -> EXCHANGE_CLOSED;
+      case 51 -> ORDER_EXCEEDS_LIMIT;
+      case 52 -> TOO_LATE_TO_ENTER;
+      case 53 -> UNKNOWN_ORDER;
+      case 54 -> DUPLICATE_ORDER;
+      case 55 -> DUPLICATE_OF_A_VERBALLY_COMMUNICATED_ORDER;
+      case 56 -> STALE_ORDER;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> TRADE_ALONG_REQUIRED;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

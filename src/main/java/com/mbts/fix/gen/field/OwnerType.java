@@ -26,23 +26,23 @@ public class OwnerType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> INDIVIDUAL_INVESTOR;
-        case '0' -> NETWORKING_SUB_ACCOUNT;
-        case '1' -> NON_PROFIT_ORGANIZATION;
-        case '2' -> CORPORATE_BODY;
-        case '3' -> NOMINEE;
+        case 48 -> NETWORKING_SUB_ACCOUNT;
+        case 49 -> NON_PROFIT_ORGANIZATION;
+        case 50 -> CORPORATE_BODY;
+        case 51 -> NOMINEE;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> PUBLIC_COMPANY;
-      case '3' -> PRIVATE_COMPANY;
-      case '4' -> INDIVIDUAL_TRUSTEE;
-      case '5' -> COMPANY_TRUSTEE;
-      case '6' -> PENSION_PLAN;
-      case '7' -> CUSTODIAN_UNDER_GIFTS_TO_MINORS_ACT;
-      case '8' -> TRUSTS;
-      case '9' -> FIDUCIARIES;
+      case 50 -> PUBLIC_COMPANY;
+      case 51 -> PRIVATE_COMPANY;
+      case 52 -> INDIVIDUAL_TRUSTEE;
+      case 53 -> COMPANY_TRUSTEE;
+      case 54 -> PENSION_PLAN;
+      case 55 -> CUSTODIAN_UNDER_GIFTS_TO_MINORS_ACT;
+      case 56 -> TRUSTS;
+      case 57 -> FIDUCIARIES;
       default -> throw new RuntimeException("value");
     };
   }

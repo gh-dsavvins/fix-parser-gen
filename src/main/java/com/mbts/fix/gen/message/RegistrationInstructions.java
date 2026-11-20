@@ -643,6 +643,6 @@ public class RegistrationInstructions extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

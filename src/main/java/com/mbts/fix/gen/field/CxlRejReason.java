@@ -21,14 +21,14 @@ public class CxlRejReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> TOO_LATE_TO_CANCEL;
-      case '1' -> UNKNOWN_ORDER;
-      case '2' -> BROKER;
-      case '3' -> ORDER_ALREADY_IN_PENDING_CANCEL_OR_PENDING_REPLACE_STATUS;
-      case '4' -> UNABLE_TO_PROCESS_ORDER_MASS_CANCEL_REQUEST;
-      case '5' -> ORIGORDMODTIME;
-      case '6' -> DUPLICATE_CLORDID;
-      case '9' -> OTHER;
+      case 48 -> TOO_LATE_TO_CANCEL;
+      case 49 -> UNKNOWN_ORDER;
+      case 50 -> BROKER;
+      case 51 -> ORDER_ALREADY_IN_PENDING_CANCEL_OR_PENDING_REPLACE_STATUS;
+      case 52 -> UNABLE_TO_PROCESS_ORDER_MASS_CANCEL_REQUEST;
+      case 53 -> ORIGORDMODTIME;
+      case 54 -> DUPLICATE_CLORDID;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

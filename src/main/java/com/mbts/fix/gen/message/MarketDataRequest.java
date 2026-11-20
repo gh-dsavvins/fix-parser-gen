@@ -1472,6 +1472,6 @@ public class MarketDataRequest extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

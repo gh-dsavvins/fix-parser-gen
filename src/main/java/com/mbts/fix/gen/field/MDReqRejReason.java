@@ -26,19 +26,19 @@ public class MDReqRejReason extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNKNOWN_SYMBOL;
-      case '1' -> DUPLICATE_MDREQID;
-      case '2' -> INSUFFICIENT_BANDWIDTH;
-      case '3' -> INSUFFICIENT_PERMISSIONS;
-      case '4' -> UNSUPPORTED_SUBSCRIPTIONREQUESTTYPE;
-      case '5' -> UNSUPPORTED_MARKETDEPTH;
-      case '6' -> UNSUPPORTED_MDUPDATETYPE;
-      case '7' -> UNSUPPORTED_AGGREGATEDBOOK;
-      case '8' -> UNSUPPORTED_MDENTRYTYPE;
-      case '9' -> UNSUPPORTED_TRADINGSESSIONID;
-      case 'A' -> UNSUPPORTED_SCOPE;
-      case 'B' -> UNSUPPORTED_OPENCLOSESETTLEFLAG;
-      case 'C' -> UNSUPPORTED_MDIMPLICITDELETE;
+      case 48 -> UNKNOWN_SYMBOL;
+      case 49 -> DUPLICATE_MDREQID;
+      case 50 -> INSUFFICIENT_BANDWIDTH;
+      case 51 -> INSUFFICIENT_PERMISSIONS;
+      case 52 -> UNSUPPORTED_SUBSCRIPTIONREQUESTTYPE;
+      case 53 -> UNSUPPORTED_MARKETDEPTH;
+      case 54 -> UNSUPPORTED_MDUPDATETYPE;
+      case 55 -> UNSUPPORTED_AGGREGATEDBOOK;
+      case 56 -> UNSUPPORTED_MDENTRYTYPE;
+      case 57 -> UNSUPPORTED_TRADINGSESSIONID;
+      case 65 -> UNSUPPORTED_SCOPE;
+      case 66 -> UNSUPPORTED_OPENCLOSESETTLEFLAG;
+      case 67 -> UNSUPPORTED_MDIMPLICITDELETE;
       default -> throw new RuntimeException("value");
     };
   }

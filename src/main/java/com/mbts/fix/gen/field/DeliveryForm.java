@@ -15,8 +15,8 @@ public class DeliveryForm extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> BOOKENTRY;
-      case '2' -> BEARER;
+      case 49 -> BOOKENTRY;
+      case 50 -> BEARER;
       default -> throw new RuntimeException("value");
     };
   }

@@ -20,13 +20,13 @@ public class DKReason extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> UNKNOWN_SYMBOL;
-      case 'B' -> WRONG_SIDE;
-      case 'C' -> QUANTITY_EXCEEDS_ORDER;
-      case 'D' -> NO_MATCHING_ORDER;
-      case 'E' -> PRICE_EXCEEDS_LIMIT;
-      case 'F' -> CALCULATION_DIFFERENCE;
-      case 'Z' -> OTHER;
+      case 65 -> UNKNOWN_SYMBOL;
+      case 66 -> WRONG_SIDE;
+      case 67 -> QUANTITY_EXCEEDS_ORDER;
+      case 68 -> NO_MATCHING_ORDER;
+      case 69 -> PRICE_EXCEEDS_LIMIT;
+      case 70 -> CALCULATION_DIFFERENCE;
+      case 90 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

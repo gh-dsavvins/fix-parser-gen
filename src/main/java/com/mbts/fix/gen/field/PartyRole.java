@@ -50,55 +50,55 @@ public class PartyRole extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> EXECUTING_FIRM;
-        case '0' -> SETTLEMENT_LOCATION;
-        case '1' -> ORDER_ORIGINATION_TRADER;
-        case '2' -> EXECUTING_TRADER;
-        case '3' -> ORDER_ORIGINATION_FIRM;
-        case '4' -> GIVEUP_CLEARING_FIRM;
-        case '5' -> CORRESPONDANT_CLEARING_FIRM;
-        case '6' -> EXECUTING_SYSTEM;
-        case '7' -> CONTRA_FIRM;
-        case '8' -> CONTRA_CLEARING_FIRM;
-        case '9' -> SPONSORING_FIRM;
+        case 48 -> SETTLEMENT_LOCATION;
+        case 49 -> ORDER_ORIGINATION_TRADER;
+        case 50 -> EXECUTING_TRADER;
+        case 51 -> ORDER_ORIGINATION_FIRM;
+        case 52 -> GIVEUP_CLEARING_FIRM;
+        case 53 -> CORRESPONDANT_CLEARING_FIRM;
+        case 54 -> EXECUTING_SYSTEM;
+        case 55 -> CONTRA_FIRM;
+        case 56 -> CONTRA_CLEARING_FIRM;
+        case 57 -> SPONSORING_FIRM;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> 
+      case 50 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> BROKER_OF_CREDIT;
-        case '0' -> UNDERLYING_CONTRA_FIRM;
-        case '1' -> CLEARING_ORGANIZATION;
-        case '2' -> EXCHANGE;
-        case '4' -> CUSTOMER_ACCOUNT;
-        case '5' -> CORRESPONDENT_CLEARING_ORGANIZATION;
-        case '6' -> CORRESPONDENT_BROKER;
-        case '7' -> BUYER_SELLER;
-        case '8' -> CUSTODIAN;
-        case '9' -> INTERMEDIARY;
+        case 48 -> UNDERLYING_CONTRA_FIRM;
+        case 49 -> CLEARING_ORGANIZATION;
+        case 50 -> EXCHANGE;
+        case 52 -> CUSTOMER_ACCOUNT;
+        case 53 -> CORRESPONDENT_CLEARING_ORGANIZATION;
+        case 54 -> CORRESPONDENT_BROKER;
+        case 55 -> BUYER_SELLER;
+        case 56 -> CUSTODIAN;
+        case 57 -> INTERMEDIARY;
         default -> throw new RuntimeException("value");
       };
-      case '3' -> 
+      case 51 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> CLIENT_ID;
-        case '0' -> AGENT;
-        case '1' -> SUB_CUSTODIAN;
-        case '2' -> BENEFICIARY;
-        case '3' -> INTERESTED_PARTY;
-        case '4' -> REGULATORY_BODY;
-        case '5' -> LIQUIDITY_PROVIDER;
-        case '6' -> ENTERING_TRADER;
-        case '7' -> CONTRA_TRADER;
-        case '8' -> POSITION_ACCOUNT;
+        case 48 -> AGENT;
+        case 49 -> SUB_CUSTODIAN;
+        case 50 -> BENEFICIARY;
+        case 51 -> INTERESTED_PARTY;
+        case 52 -> REGULATORY_BODY;
+        case 53 -> LIQUIDITY_PROVIDER;
+        case 54 -> ENTERING_TRADER;
+        case 55 -> CONTRA_TRADER;
+        case 56 -> POSITION_ACCOUNT;
         default -> throw new RuntimeException("value");
       };
-      case '4' -> CLEARING_FIRM;
-      case '5' -> INVESTOR_ID;
-      case '6' -> INTRODUCING_FIRM;
-      case '7' -> ENTERING_FIRM;
-      case '8' -> LOCATE_LENDING_FIRM;
-      case '9' -> FUND_MANAGER_CLIENT_ID;
+      case 52 -> CLEARING_FIRM;
+      case 53 -> INVESTOR_ID;
+      case 54 -> INTRODUCING_FIRM;
+      case 55 -> ENTERING_FIRM;
+      case 56 -> LOCATE_LENDING_FIRM;
+      case 57 -> FUND_MANAGER_CLIENT_ID;
       default -> throw new RuntimeException("value");
     };
   }

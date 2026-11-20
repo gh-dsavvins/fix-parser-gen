@@ -17,10 +17,10 @@ public class SecurityRequestType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> REQUEST_SECURITY_IDENTITY_AND_SPECIFICATIONS;
-      case '1' -> REQUEST_SECURITY_IDENTITY_FOR_THE_SPECIFICATIONS_PROVIDED;
-      case '2' -> REQUEST_LIST_SECURITY_TYPES;
-      case '3' -> REQUEST_LIST_SECURITIES;
+      case 48 -> REQUEST_SECURITY_IDENTITY_AND_SPECIFICATIONS;
+      case 49 -> REQUEST_SECURITY_IDENTITY_FOR_THE_SPECIFICATIONS_PROVIDED;
+      case 50 -> REQUEST_LIST_SECURITY_TYPES;
+      case 51 -> REQUEST_LIST_SECURITIES;
       default -> throw new RuntimeException("value");
     };
   }

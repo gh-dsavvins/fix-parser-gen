@@ -15,8 +15,8 @@ public class BidRequestTransType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'C' -> CANCEL;
-      case 'N' -> NEW;
+      case 67 -> CANCEL;
+      case 78 -> NEW;
       default -> throw new RuntimeException("value");
     };
   }

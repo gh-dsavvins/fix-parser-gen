@@ -15,8 +15,8 @@ public class ExpirationCycle extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> EXPIRE_ON_TRADING_SESSION_CLOSE;
-      case '1' -> EXPIRE_ON_TRADING_SESSION_OPEN;
+      case 48 -> EXPIRE_ON_TRADING_SESSION_CLOSE;
+      case 49 -> EXPIRE_ON_TRADING_SESSION_OPEN;
       default -> throw new RuntimeException("value");
     };
   }

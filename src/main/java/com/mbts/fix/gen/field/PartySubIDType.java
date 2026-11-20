@@ -39,40 +39,40 @@ public class PartySubIDType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> FIRM;
-        case '0' -> SECURITIES_ACCOUNT_NUMBER;
-        case '1' -> REGISTRATION_NUMBER;
-        case '2' -> REGISTERED_ADDRESS_12;
-        case '3' -> REGULATORY_STATUS;
-        case '4' -> REGISTRATION_NAME;
-        case '5' -> CASH_ACCOUNT_NUMBER;
-        case '6' -> BIC;
-        case '7' -> CSD_PARTICIPANT_MEMBER_CODE;
-        case '8' -> REGISTERED_ADDRESS_18;
-        case '9' -> FUND_ACCOUNT_NAME;
+        case 48 -> SECURITIES_ACCOUNT_NUMBER;
+        case 49 -> REGISTRATION_NUMBER;
+        case 50 -> REGISTERED_ADDRESS_12;
+        case 51 -> REGULATORY_STATUS;
+        case 52 -> REGISTRATION_NAME;
+        case 53 -> CASH_ACCOUNT_NUMBER;
+        case 54 -> BIC;
+        case 55 -> CSD_PARTICIPANT_MEMBER_CODE;
+        case 56 -> REGISTERED_ADDRESS_18;
+        case 57 -> FUND_ACCOUNT_NAME;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> 
+      case 50 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> PERSON;
-        case '0' -> TELEX_NUMBER;
-        case '1' -> FAX_NUMBER;
-        case '2' -> SECURITIES_ACCOUNT_NAME;
-        case '3' -> CASH_ACCOUNT_NAME;
-        case '4' -> DEPARTMENT;
-        case '5' -> LOCATION;
-        case '6' -> POSITION_ACCOUNT_TYPE;
+        case 48 -> TELEX_NUMBER;
+        case 49 -> FAX_NUMBER;
+        case 50 -> SECURITIES_ACCOUNT_NAME;
+        case 51 -> CASH_ACCOUNT_NAME;
+        case 52 -> DEPARTMENT;
+        case 53 -> LOCATION;
+        case 54 -> POSITION_ACCOUNT_TYPE;
         default -> throw new RuntimeException("value");
       };
-      case '3' -> SYSTEM;
-      case '4' -> APPLICATION;
-      case '5' -> FULL_LEGAL_NAME_OF_FIRM;
-      case '6' -> POSTAL_ADDRESS;
-      case '7' -> PHONE_NUMBER;
-      case '8' -> EMAIL_ADDRESS;
-      case '9' -> CONTACT_NAME;
+      case 51 -> SYSTEM;
+      case 52 -> APPLICATION;
+      case 53 -> FULL_LEGAL_NAME_OF_FIRM;
+      case 54 -> POSTAL_ADDRESS;
+      case 55 -> PHONE_NUMBER;
+      case 56 -> EMAIL_ADDRESS;
+      case 57 -> CONTACT_NAME;
       default -> throw new RuntimeException("value");
     };
   }

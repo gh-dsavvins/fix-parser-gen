@@ -16,9 +16,9 @@ public class SubscriptionRequestType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SNAPSHOT;
-      case '1' -> SNAPSHOT_PLUS_UPDATES;
-      case '2' -> DISABLE_PREVIOUS_SNAPSHOT_PLUS_UPDATE_REQUEST;
+      case 48 -> SNAPSHOT;
+      case 49 -> SNAPSHOT_PLUS_UPDATES;
+      case 50 -> DISABLE_PREVIOUS_SNAPSHOT_PLUS_UPDATE_REQUEST;
       default -> throw new RuntimeException("value");
     };
   }

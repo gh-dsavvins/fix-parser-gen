@@ -17,10 +17,10 @@ public class BidTradeType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> AGENCY;
-      case 'G' -> VWAP_GUARANTEE;
-      case 'J' -> GUARANTEED_CLOSE;
-      case 'R' -> RISK_TRADE;
+      case 65 -> AGENCY;
+      case 71 -> VWAP_GUARANTEE;
+      case 74 -> GUARANTEED_CLOSE;
+      case 82 -> RISK_TRADE;
       default -> throw new RuntimeException("value");
     };
   }

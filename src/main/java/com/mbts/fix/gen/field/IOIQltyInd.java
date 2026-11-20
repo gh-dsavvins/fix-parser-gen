@@ -16,9 +16,9 @@ public class IOIQltyInd extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'H' -> HIGH;
-      case 'L' -> LOW;
-      case 'M' -> MEDIUM;
+      case 72 -> HIGH;
+      case 76 -> LOW;
+      case 77 -> MEDIUM;
       default -> throw new RuntimeException("value");
     };
   }

@@ -19,12 +19,12 @@ public class ListStatusType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ACK;
-      case '2' -> RESPONSE;
-      case '3' -> TIMED;
-      case '4' -> EXECSTARTED;
-      case '5' -> ALLDONE;
-      case '6' -> ALERT;
+      case 49 -> ACK;
+      case 50 -> RESPONSE;
+      case 51 -> TIMED;
+      case 52 -> EXECSTARTED;
+      case 53 -> ALLDONE;
+      case 54 -> ALERT;
       default -> throw new RuntimeException("value");
     };
   }

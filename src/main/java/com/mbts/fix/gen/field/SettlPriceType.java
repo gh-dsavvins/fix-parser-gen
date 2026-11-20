@@ -15,8 +15,8 @@ public class SettlPriceType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> FINAL;
-      case '2' -> THEORETICAL;
+      case 49 -> FINAL;
+      case 50 -> THEORETICAL;
       default -> throw new RuntimeException("value");
     };
   }

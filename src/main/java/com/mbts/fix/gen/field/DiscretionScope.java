@@ -17,10 +17,10 @@ public class DiscretionScope extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> LOCAL;
-      case '2' -> NATIONAL;
-      case '3' -> GLOBAL;
-      case '4' -> NATIONAL_EXCLUDING_LOCAL;
+      case 49 -> LOCAL;
+      case 50 -> NATIONAL;
+      case 51 -> GLOBAL;
+      case 52 -> NATIONAL_EXCLUDING_LOCAL;
       default -> throw new RuntimeException("value");
     };
   }

@@ -16,9 +16,9 @@ public class CPProgram extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> _3;
-      case '2' -> _4;
-      case '9' -> OTHER;
+      case 49 -> _3;
+      case 50 -> _4;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

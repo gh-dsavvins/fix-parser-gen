@@ -21,14 +21,14 @@ public class MassCancelResponse extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> CANCEL_REQUEST_REJECTED;
-      case '1' -> CANCEL_ORDERS_FOR_A_SECURITY;
-      case '2' -> CANCEL_ORDERS_FOR_AN_UNDERLYING_SECURITY;
-      case '3' -> CANCEL_ORDERS_FOR_A_PRODUCT;
-      case '4' -> CANCEL_ORDERS_FOR_A_CFICODE;
-      case '5' -> CANCEL_ORDERS_FOR_A_SECURITYTYPE;
-      case '6' -> CANCEL_ORDERS_FOR_A_TRADING_SESSION;
-      case '7' -> CANCEL_ALL_ORDERS;
+      case 48 -> CANCEL_REQUEST_REJECTED;
+      case 49 -> CANCEL_ORDERS_FOR_A_SECURITY;
+      case 50 -> CANCEL_ORDERS_FOR_AN_UNDERLYING_SECURITY;
+      case 51 -> CANCEL_ORDERS_FOR_A_PRODUCT;
+      case 52 -> CANCEL_ORDERS_FOR_A_CFICODE;
+      case 53 -> CANCEL_ORDERS_FOR_A_SECURITYTYPE;
+      case 54 -> CANCEL_ORDERS_FOR_A_TRADING_SESSION;
+      case 55 -> CANCEL_ALL_ORDERS;
       default -> throw new RuntimeException("value");
     };
   }

@@ -108,177 +108,177 @@ public class SecurityType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> 
+      case 65 -> 
       switch(bytes[valBeg + 1]) {
-        case 'B' -> ASSET_BACKED_SECURITIES;
-        case 'M' -> AMENDED_RESTATED;
-        case 'N' -> OTHER_ANTICIPATION_NOTES_BAN_GAN_ETC;
+        case 66 -> ASSET_BACKED_SECURITIES;
+        case 77 -> AMENDED_RESTATED;
+        case 78 -> OTHER_ANTICIPATION_NOTES_BAN_GAN_ETC;
         default -> throw new RuntimeException("value");
       };
-      case 'B' -> 
+      case 66 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> BANKERS_ACCEPTANCE;
-        case 'N' -> BANK_NOTES;
-        case 'O' -> BILL_OF_EXCHANGES;
-        case 'R' -> 
+        case 65 -> BANKERS_ACCEPTANCE;
+        case 78 -> BANK_NOTES;
+        case 79 -> BILL_OF_EXCHANGES;
+        case 82 -> 
         switch(bytes[valBeg + 2]) {
-          case 'A' -> BRADY_BOND;
-          case 'I' -> BRIDGE_LOAN;
+          case 65 -> BRADY_BOND;
+          case 73 -> BRIDGE_LOAN;
           default -> throw new RuntimeException("value");
         };
-        case 'U' -> BUY_SELLBACK;
+        case 85 -> BUY_SELLBACK;
         default -> throw new RuntimeException("value");
       };
-      case 'C' -> 
+      case 67 -> 
       switch(bytes[valBeg + 1]) {
-        case 'B' -> CONVERTIBLE_BOND;
-        case 'D' -> CERTIFICATE_OF_DEPOSIT;
-        case 'L' -> CALL_LOANS;
-        case 'M' -> 
+        case 66 -> CONVERTIBLE_BOND;
+        case 68 -> CERTIFICATE_OF_DEPOSIT;
+        case 76 -> CALL_LOANS;
+        case 77 -> 
         switch(bytes[valBeg + 2]) {
-          case 'B' -> CORP_MORTGAGE_BACKED_SECURITIES;
-          case 'O' -> COLLATERALIZED_MORTGAGE_OBLIGATION;
+          case 66 -> CORP_MORTGAGE_BACKED_SECURITIES;
+          case 79 -> COLLATERALIZED_MORTGAGE_OBLIGATION;
           default -> throw new RuntimeException("value");
         };
-        case 'O' -> 
+        case 79 -> 
         switch(bytes[valBeg + 2]) {
-          case 'F' -> 
+          case 70 -> 
           switch(bytes[valBeg + 3]) {
-            case 'O' -> CERTIFICATE_OF_OBLIGATION;
-            case 'P' -> CERTIFICATE_OF_PARTICIPATION;
+            case 79 -> CERTIFICATE_OF_OBLIGATION;
+            case 80 -> CERTIFICATE_OF_PARTICIPATION;
             default -> throw new RuntimeException("value");
           };
-          case 'R' -> CORPORATE_BOND;
+          case 82 -> CORPORATE_BOND;
           default -> throw new RuntimeException("value");
         };
-        case 'P' -> 
+        case 80 -> 
         switch(bytes[valBeg + 2]) {
           case '' -> COMMERCIAL_PAPER;
-          case 'P' -> CORPORATE_PRIVATE_PLACEMENT;
+          case 80 -> CORPORATE_PRIVATE_PLACEMENT;
           default -> throw new RuntimeException("value");
         };
-        case 'S' -> COMMON_STOCK;
+        case 83 -> COMMON_STOCK;
         default -> throw new RuntimeException("value");
       };
-      case 'D' -> 
+      case 68 -> 
       switch(bytes[valBeg + 1]) {
-        case 'E' -> DEFAULTED;
-        case 'I' -> DEBTOR_IN_POSSESSION;
-        case 'N' -> DEPOSIT_NOTES;
-        case 'U' -> DUAL_CURRENCY;
+        case 69 -> DEFAULTED;
+        case 73 -> DEBTOR_IN_POSSESSION;
+        case 78 -> DEPOSIT_NOTES;
+        case 85 -> DUAL_CURRENCY;
         default -> throw new RuntimeException("value");
       };
-      case 'E' -> 
+      case 69 -> 
       switch(bytes[valBeg + 1]) {
-        case 'U' -> 
+        case 85 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> 
+          case 67 -> 
           switch(bytes[valBeg + 3]) {
-            case 'D' -> EURO_CERTIFICATE_OF_DEPOSIT;
-            case 'O' -> EURO_CORPORATE_BOND;
-            case 'P' -> EURO_COMMERCIAL_PAPER;
+            case 68 -> EURO_CERTIFICATE_OF_DEPOSIT;
+            case 79 -> EURO_CORPORATE_BOND;
+            case 80 -> EURO_COMMERCIAL_PAPER;
             default -> throw new RuntimeException("value");
           };
-          case 'S' -> 
+          case 83 -> 
           switch(bytes[valBeg + 3]) {
-            case 'O' -> EURO_SOVEREIGNS;
-            case 'U' -> EURO_SUPRANATIONAL_COUPONS;
+            case 79 -> EURO_SOVEREIGNS;
+            case 85 -> EURO_SUPRANATIONAL_COUPONS;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'F' -> 
+      case 70 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> 
+        case 65 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> FEDERAL_AGENCY_COUPON;
-          case 'D' -> FEDERAL_AGENCY_DISCOUNT_NOTE;
+          case 67 -> FEDERAL_AGENCY_COUPON;
+          case 68 -> FEDERAL_AGENCY_DISCOUNT_NOTE;
           default -> throw new RuntimeException("value");
         };
-        case 'O' -> 
+        case 79 -> 
         switch(bytes[valBeg + 2]) {
-          case 'R' -> 
+          case 82 -> 
           switch(bytes[valBeg + 3]) {
             case '' -> FOREIGN_EXCHANGE_CONTRACT;
-            case 'W' -> FORWARD;
+            case 87 -> FORWARD;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
-        case 'U' -> FUTURE;
+        case 85 -> FUTURE;
         default -> throw new RuntimeException("value");
       };
-      case 'G' -> GENERAL_OBLIGATION_BONDS;
-      case 'I' -> IOETTE_MORTGAGE;
-      case 'L' -> 
+      case 71 -> GENERAL_OBLIGATION_BONDS;
+      case 73 -> IOETTE_MORTGAGE;
+      case 76 -> 
       switch(bytes[valBeg + 1]) {
-        case 'O' -> LETTER_OF_CREDIT;
-        case 'Q' -> LIQUIDITY_NOTE;
+        case 79 -> LETTER_OF_CREDIT;
+        case 81 -> LIQUIDITY_NOTE;
         default -> throw new RuntimeException("value");
       };
-      case 'M' -> 
+      case 77 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> MATURED;
-        case 'B' -> MORTGAGE_BACKED_SECURITIES;
-        case 'F' -> MUTUAL_FUND;
-        case 'I' -> MORTGAGE_INTEREST_ONLY;
-        case 'L' -> MULTI_LEG_INSTRUMENT;
-        case 'P' -> 
+        case 65 -> MATURED;
+        case 66 -> MORTGAGE_BACKED_SECURITIES;
+        case 70 -> MUTUAL_FUND;
+        case 73 -> MORTGAGE_INTEREST_ONLY;
+        case 76 -> MULTI_LEG_INSTRUMENT;
+        case 80 -> 
         switch(bytes[valBeg + 2]) {
-          case 'O' -> MORTGAGE_PRINCIPAL_ONLY;
-          case 'P' -> MORTGAGE_PRIVATE_PLACEMENT;
-          case 'T' -> MISCELLANEOUS_PASS_THROUGH;
+          case 79 -> MORTGAGE_PRINCIPAL_ONLY;
+          case 80 -> MORTGAGE_PRIVATE_PLACEMENT;
+          case 84 -> MISCELLANEOUS_PASS_THROUGH;
           default -> throw new RuntimeException("value");
         };
-        case 'T' -> 
+        case 84 -> 
         switch(bytes[valBeg + 2]) {
           case '' -> MANDATORY_TENDER;
-          case 'N' -> MEDIUM_TERM_NOTES;
+          case 78 -> MEDIUM_TERM_NOTES;
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'N' -> NO_SECURITY_TYPE;
-      case 'O' -> 
+      case 78 -> NO_SECURITY_TYPE;
+      case 79 -> 
       switch(bytes[valBeg + 1]) {
-        case 'N' -> OVERNIGHT;
-        case 'P' -> OPTION;
+        case 78 -> OVERNIGHT;
+        case 80 -> OPTION;
         default -> throw new RuntimeException("value");
       };
-      case 'P' -> 
+      case 80 -> 
       switch(bytes[valBeg + 1]) {
-        case 'E' -> PRIVATE_EXPORT_FUNDING;
-        case 'F' -> PFANDBRIEFE;
-        case 'N' -> PROMISSORY_NOTE;
-        case 'S' -> PREFERRED_STOCK;
-        case 'Z' -> PLAZOS_FIJOS;
+        case 69 -> PRIVATE_EXPORT_FUNDING;
+        case 70 -> PFANDBRIEFE;
+        case 78 -> PROMISSORY_NOTE;
+        case 83 -> PREFERRED_STOCK;
+        case 90 -> PLAZOS_FIJOS;
         default -> throw new RuntimeException("value");
       };
-      case 'R' -> 
+      case 82 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> REVENUE_ANTICIPATION_NOTE;
-        case 'E' -> 
+        case 65 -> REVENUE_ANTICIPATION_NOTE;
+        case 69 -> 
         switch(bytes[valBeg + 2]) {
-          case 'P' -> 
+          case 80 -> 
           switch(bytes[valBeg + 3]) {
-            case 'L' -> REPLACED;
-            case 'O' -> REPURCHASE;
+            case 76 -> REPLACED;
+            case 79 -> REPURCHASE;
             default -> throw new RuntimeException("value");
           };
-          case 'T' -> RETIRED;
-          case 'V' -> REVENUE_BONDS;
+          case 84 -> RETIRED;
+          case 86 -> REVENUE_BONDS;
           default -> throw new RuntimeException("value");
         };
-        case 'V' -> 
+        case 86 -> 
         switch(bytes[valBeg + 2]) {
-          case 'L' -> 
+          case 76 -> 
           switch(bytes[valBeg + 3]) {
-            case 'V' -> 
+            case 86 -> 
             switch(bytes[valBeg + 4]) {
               case '' -> REVOLVER_LOAN;
-              case 'T' -> REVOLVER_TERM_LOAN;
+              case 84 -> REVOLVER_TERM_LOAN;
               default -> throw new RuntimeException("value");
             };
             default -> throw new RuntimeException("value");
@@ -287,108 +287,108 @@ public class SecurityType extends StringRef {
         };
         default -> throw new RuntimeException("value");
       };
-      case 'S' -> 
+      case 83 -> 
       switch(bytes[valBeg + 1]) {
-        case 'E' -> 
+        case 69 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> 
+          case 67 -> 
           switch(bytes[valBeg + 3]) {
-            case 'L' -> SECURITIES_LOAN;
-            case 'P' -> SECURITIES_PLEDGE;
+            case 76 -> SECURITIES_LOAN;
+            case 80 -> SECURITIES_PLEDGE;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
-        case 'P' -> 
+        case 80 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> 
+          case 67 -> 
           switch(bytes[valBeg + 3]) {
-            case 'L' -> 
+            case 76 -> 
             switch(bytes[valBeg + 4]) {
-              case 'A' -> SPECIAL_ASSESSMENT;
-              case 'O' -> SPECIAL_OBLIGATION;
-              case 'T' -> SPECIAL_TAX;
+              case 65 -> SPECIAL_ASSESSMENT;
+              case 79 -> SPECIAL_OBLIGATION;
+              case 84 -> SPECIAL_TAX;
               default -> throw new RuntimeException("value");
             };
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
-        case 'T' -> 
+        case 84 -> 
         switch(bytes[valBeg + 2]) {
-          case 'N' -> SHORT_TERM_LOAN_NOTE;
-          case 'R' -> STRUCTURED_NOTES;
+          case 78 -> SHORT_TERM_LOAN_NOTE;
+          case 82 -> STRUCTURED_NOTES;
           default -> throw new RuntimeException("value");
         };
-        case 'U' -> USD_SUPRANATIONAL_COUPONS;
-        case 'W' -> SWING_LINE_FACILITY;
+        case 85 -> USD_SUPRANATIONAL_COUPONS;
+        case 87 -> SWING_LINE_FACILITY;
         default -> throw new RuntimeException("value");
       };
-      case 'T' -> 
+      case 84 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> 
+        case 65 -> 
         switch(bytes[valBeg + 2]) {
-          case 'N' -> TAX_ANTICIPATION_NOTE;
-          case 'X' -> TAX_ALLOCATION;
+          case 78 -> TAX_ANTICIPATION_NOTE;
+          case 88 -> TAX_ALLOCATION;
           default -> throw new RuntimeException("value");
         };
-        case 'B' -> 
+        case 66 -> 
         switch(bytes[valBeg + 2]) {
-          case 'A' -> TO_BE_ANNOUNCED;
-          case 'I' -> US_TREASURY_BILL_TBILL;
-          case 'O' -> US_TREASURY_BOND;
+          case 65 -> TO_BE_ANNOUNCED;
+          case 73 -> US_TREASURY_BILL_TBILL;
+          case 79 -> US_TREASURY_BOND;
           default -> throw new RuntimeException("value");
         };
-        case 'C' -> PRINCIPAL_STRIP_OF_A_CALLABLE_BOND_OR_NOTE;
-        case 'D' -> TIME_DEPOSIT;
-        case 'E' -> 
+        case 67 -> PRINCIPAL_STRIP_OF_A_CALLABLE_BOND_OR_NOTE;
+        case 68 -> TIME_DEPOSIT;
+        case 69 -> 
         switch(bytes[valBeg + 2]) {
-          case 'C' -> TAX_EXEMPT_COMMERCIAL_PAPER;
-          case 'R' -> TERM_LOAN;
+          case 67 -> TAX_EXEMPT_COMMERCIAL_PAPER;
+          case 82 -> TERM_LOAN;
           default -> throw new RuntimeException("value");
         };
-        case 'I' -> 
+        case 73 -> 
         switch(bytes[valBeg + 2]) {
-          case 'N' -> INTEREST_STRIP_FROM_ANY_BOND_OR_NOTE;
-          case 'P' -> TREASURY_INFLATION_PROTECTED_SECURITIES;
+          case 78 -> INTEREST_STRIP_FROM_ANY_BOND_OR_NOTE;
+          case 80 -> TREASURY_INFLATION_PROTECTED_SECURITIES;
           default -> throw new RuntimeException("value");
         };
-        case 'N' -> US_TREASURY_NOTE_TNOTE;
-        case 'P' -> PRINCIPAL_STRIP_FROM_A_NON_CALLABLE_BOND_OR_NOTE;
-        case 'R' -> TAX_REVENUE_ANTICIPATION_NOTE;
+        case 78 -> US_TREASURY_NOTE_TNOTE;
+        case 80 -> PRINCIPAL_STRIP_FROM_A_NON_CALLABLE_BOND_OR_NOTE;
+        case 82 -> TAX_REVENUE_ANTICIPATION_NOTE;
         default -> throw new RuntimeException("value");
       };
-      case 'U' -> 
+      case 85 -> 
       switch(bytes[valBeg + 1]) {
-        case 'S' -> 
+        case 83 -> 
         switch(bytes[valBeg + 2]) {
-          case 'T' -> 
+          case 84 -> 
           switch(bytes[valBeg + 3]) {
             case '' -> US_TREASURY_NOTE_UST;
-            case 'B' -> US_TREASURY_BILL_USTB;
+            case 66 -> US_TREASURY_BILL_USTB;
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'V' -> VARIABLE_RATE_DEMAND_NOTE;
-      case 'W' -> 
+      case 86 -> VARIABLE_RATE_DEMAND_NOTE;
+      case 87 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> WARRANT;
-        case 'I' -> WITHDRAWN;
+        case 65 -> WARRANT;
+        case 73 -> WITHDRAWN;
         default -> throw new RuntimeException("value");
       };
-      case 'X' -> 
+      case 88 -> 
       switch(bytes[valBeg + 1]) {
-        case 'C' -> EXTENDED_COMM_NOTE;
-        case 'L' -> INDEXED_LINKED;
+        case 67 -> EXTENDED_COMM_NOTE;
+        case 76 -> INDEXED_LINKED;
         default -> throw new RuntimeException("value");
       };
-      case 'Y' -> 
+      case 89 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> YANKEE_CORPORATE_BOND;
-        case 'C' -> YANKEE_CERTIFICATE_OF_DEPOSIT;
+        case 65 -> YANKEE_CORPORATE_BOND;
+        case 67 -> YANKEE_CERTIFICATE_OF_DEPOSIT;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

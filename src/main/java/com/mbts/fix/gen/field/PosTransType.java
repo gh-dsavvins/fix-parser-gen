@@ -18,11 +18,11 @@ public class PosTransType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> EXERCISE;
-      case '2' -> DO_NOT_EXERCISE;
-      case '3' -> POSITION_ADJUSTMENT;
-      case '4' -> POSITION_CHANGE_SUBMISSION_MARGIN_DISPOSITION;
-      case '5' -> PLEDGE;
+      case 49 -> EXERCISE;
+      case 50 -> DO_NOT_EXERCISE;
+      case 51 -> POSITION_ADJUSTMENT;
+      case 52 -> POSITION_CHANGE_SUBMISSION_MARGIN_DISPOSITION;
+      case 53 -> PLEDGE;
       default -> throw new RuntimeException("value");
     };
   }

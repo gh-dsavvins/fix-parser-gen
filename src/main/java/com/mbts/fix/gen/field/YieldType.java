@@ -47,100 +47,100 @@ public class YieldType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> 
+      case 65 -> 
       switch(bytes[valBeg + 1]) {
-        case 'F' -> AFTER_TAX_YIELD;
-        case 'N' -> ANNUAL_YIELD;
-        case 'T' -> YIELD_AT_ISSUE;
-        case 'V' -> YIELD_TO_AVERAGE_MATURITY;
+        case 70 -> AFTER_TAX_YIELD;
+        case 78 -> ANNUAL_YIELD;
+        case 84 -> YIELD_AT_ISSUE;
+        case 86 -> YIELD_TO_AVERAGE_MATURITY;
         default -> throw new RuntimeException("value");
       };
-      case 'B' -> BOOK_YIELD;
-      case 'C' -> 
+      case 66 -> BOOK_YIELD;
+      case 67 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> YIELD_TO_NEXT_CALL;
-        case 'H' -> YIELD_CHANGE_SINCE_CLOSE;
-        case 'L' -> CLOSING_YIELD;
-        case 'O' -> COMPOUND_YIELD;
-        case 'U' -> CURRENT_YIELD;
+        case 65 -> YIELD_TO_NEXT_CALL;
+        case 72 -> YIELD_CHANGE_SINCE_CLOSE;
+        case 76 -> CLOSING_YIELD;
+        case 79 -> COMPOUND_YIELD;
+        case 85 -> CURRENT_YIELD;
         default -> throw new RuntimeException("value");
       };
-      case 'G' -> 
+      case 71 -> 
       switch(bytes[valBeg + 1]) {
-        case 'O' -> GOVERNMENT_EQUIVALENT_YIELD;
-        case 'R' -> TRUE_GROSS_YIELD;
+        case 79 -> GOVERNMENT_EQUIVALENT_YIELD;
+        case 82 -> TRUE_GROSS_YIELD;
         default -> throw new RuntimeException("value");
       };
-      case 'I' -> 
+      case 73 -> 
       switch(bytes[valBeg + 1]) {
-        case 'N' -> 
+        case 78 -> 
         switch(bytes[valBeg + 2]) {
-          case 'F' -> YIELD_WITH_INFLATION_ASSUMPTION;
-          case 'V' -> INVERSE_FLOATER_BOND_YIELD;
+          case 70 -> YIELD_WITH_INFLATION_ASSUMPTION;
+          case 86 -> INVERSE_FLOATER_BOND_YIELD;
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'L' -> 
+      case 76 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> 
+        case 65 -> 
         switch(bytes[valBeg + 2]) {
-          case 'S' -> 
+          case 83 -> 
           switch(bytes[valBeg + 3]) {
-            case 'T' -> 
+            case 84 -> 
             switch(bytes[valBeg + 4]) {
-              case 'C' -> MOST_RECENT_CLOSING_YIELD;
-              case 'M' -> CLOSING_YIELD_MOST_RECENT_MONTH;
-              case 'Q' -> CLOSING_YIELD_MOST_RECENT_QUARTER;
-              case 'Y' -> CLOSING_YIELD_MOST_RECENT_YEAR;
+              case 67 -> MOST_RECENT_CLOSING_YIELD;
+              case 77 -> CLOSING_YIELD_MOST_RECENT_MONTH;
+              case 81 -> CLOSING_YIELD_MOST_RECENT_QUARTER;
+              case 89 -> CLOSING_YIELD_MOST_RECENT_YEAR;
               default -> throw new RuntimeException("value");
             };
             default -> throw new RuntimeException("value");
           };
           default -> throw new RuntimeException("value");
         };
-        case 'O' -> YIELD_TO_LONGEST_AVERAGE_LIFE;
+        case 79 -> YIELD_TO_LONGEST_AVERAGE_LIFE;
         default -> throw new RuntimeException("value");
       };
-      case 'M' -> 
+      case 77 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> 
+        case 65 -> 
         switch(bytes[valBeg + 2]) {
-          case 'R' -> MARK_TO_MARKET_YIELD;
-          case 'T' -> YIELD_TO_MATURITY;
+          case 82 -> MARK_TO_MARKET_YIELD;
+          case 84 -> YIELD_TO_MATURITY;
           default -> throw new RuntimeException("value");
         };
         default -> throw new RuntimeException("value");
       };
-      case 'N' -> YIELD_TO_NEXT_REFUND;
-      case 'O' -> OPEN_AVERAGE_YIELD;
-      case 'P' -> 
+      case 78 -> YIELD_TO_NEXT_REFUND;
+      case 79 -> OPEN_AVERAGE_YIELD;
+      case 80 -> 
       switch(bytes[valBeg + 1]) {
-        case 'R' -> 
+        case 82 -> 
         switch(bytes[valBeg + 2]) {
-          case 'E' -> PREVIOUS_CLOSE_YIELD;
-          case 'O' -> PROCEEDS_YIELD;
+          case 69 -> PREVIOUS_CLOSE_YIELD;
+          case 79 -> PROCEEDS_YIELD;
           default -> throw new RuntimeException("value");
         };
-        case 'U' -> YIELD_TO_NEXT_PUT;
+        case 85 -> YIELD_TO_NEXT_PUT;
         default -> throw new RuntimeException("value");
       };
-      case 'S' -> 
+      case 83 -> 
       switch(bytes[valBeg + 1]) {
-        case 'E' -> SEMI_ANNUAL_YIELD;
-        case 'H' -> YIELD_TO_SHORTEST_AVERAGE_LIFE;
-        case 'I' -> SIMPLE_YIELD;
+        case 69 -> SEMI_ANNUAL_YIELD;
+        case 72 -> YIELD_TO_SHORTEST_AVERAGE_LIFE;
+        case 73 -> SIMPLE_YIELD;
         default -> throw new RuntimeException("value");
       };
-      case 'T' -> 
+      case 84 -> 
       switch(bytes[valBeg + 1]) {
-        case 'A' -> TAX_EQUIVALENT_YIELD;
-        case 'E' -> YIELD_TO_TENDER_DATE;
-        case 'R' -> TRUE_YIELD;
+        case 65 -> TAX_EQUIVALENT_YIELD;
+        case 69 -> YIELD_TO_TENDER_DATE;
+        case 82 -> TRUE_YIELD;
         default -> throw new RuntimeException("value");
       };
-      case 'V' -> YIELD_VALUE_OF_1_32;
-      case 'W' -> YIELD_TO_WORST;
+      case 86 -> YIELD_VALUE_OF_1_32;
+      case 87 -> YIELD_TO_WORST;
       default -> throw new RuntimeException("value");
     };
   }

@@ -27,24 +27,24 @@ public class ClearingInstruction extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> PROCESS_NORMALLY;
-      case '1' -> 
+      case 48 -> PROCESS_NORMALLY;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> EXCLUDE_FROM_ALL_NETTING;
-        case '0' -> AUTOMATIC_GIVE_UP_MODE;
-        case '1' -> QUALIFIED_SERVICE_REPRESENTATIVE;
-        case '2' -> CUSTOMER_TRADE;
-        case '3' -> SELF_CLEARING;
+        case 48 -> AUTOMATIC_GIVE_UP_MODE;
+        case 49 -> QUALIFIED_SERVICE_REPRESENTATIVE;
+        case 50 -> CUSTOMER_TRADE;
+        case 51 -> SELF_CLEARING;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> BILATERAL_NETTING_ONLY;
-      case '3' -> EX_CLEARING;
-      case '4' -> SPECIAL_TRADE;
-      case '5' -> MULTILATERAL_NETTING;
-      case '6' -> CLEAR_AGAINST_CENTRAL_COUNTERPARTY;
-      case '7' -> EXCLUDE_FROM_CENTRAL_COUNTERPARTY;
-      case '8' -> MANUAL_MODE;
-      case '9' -> AUTOMATIC_POSTING_MODE;
+      case 50 -> BILATERAL_NETTING_ONLY;
+      case 51 -> EX_CLEARING;
+      case 52 -> SPECIAL_TRADE;
+      case 53 -> MULTILATERAL_NETTING;
+      case 54 -> CLEAR_AGAINST_CENTRAL_COUNTERPARTY;
+      case 55 -> EXCLUDE_FROM_CENTRAL_COUNTERPARTY;
+      case 56 -> MANUAL_MODE;
+      case 57 -> AUTOMATIC_POSTING_MODE;
       default -> throw new RuntimeException("value");
     };
   }

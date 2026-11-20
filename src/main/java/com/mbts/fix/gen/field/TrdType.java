@@ -24,21 +24,21 @@ public class TrdType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> REGULAR_TRADE;
-      case '1' -> 
+      case 48 -> REGULAR_TRADE;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> BLOCK_TRADE;
-        case '0' -> AFTER_HOURS_TRADE;
+        case 48 -> AFTER_HOURS_TRADE;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> EFP;
-      case '3' -> TRANSFER;
-      case '4' -> LATE_TRADE;
-      case '5' -> T_TRADE;
-      case '6' -> WEIGHTED_AVERAGE_PRICE_TRADE;
-      case '7' -> BUNCHED_TRADE;
-      case '8' -> LATE_BUNCHED_TRADE;
-      case '9' -> PRIOR_REFERENCE_PRICE_TRADE;
+      case 50 -> EFP;
+      case 51 -> TRANSFER;
+      case 52 -> LATE_TRADE;
+      case 53 -> T_TRADE;
+      case 54 -> WEIGHTED_AVERAGE_PRICE_TRADE;
+      case 55 -> BUNCHED_TRADE;
+      case 56 -> LATE_BUNCHED_TRADE;
+      case 57 -> PRIOR_REFERENCE_PRICE_TRADE;
       default -> throw new RuntimeException("value");
     };
   }

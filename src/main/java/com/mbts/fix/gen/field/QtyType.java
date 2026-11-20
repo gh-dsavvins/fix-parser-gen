@@ -15,8 +15,8 @@ public class QtyType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> UNITS;
-      case '1' -> CONTRACTS;
+      case 48 -> UNITS;
+      case 49 -> CONTRACTS;
       default -> throw new RuntimeException("value");
     };
   }

@@ -15,8 +15,8 @@ public class SideValueInd extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> SIDEVALUE1;
-      case '2' -> SIDEVALUE_2;
+      case 49 -> SIDEVALUE1;
+      case 50 -> SIDEVALUE_2;
       default -> throw new RuntimeException("value");
     };
   }

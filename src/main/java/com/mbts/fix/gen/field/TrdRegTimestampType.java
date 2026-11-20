@@ -18,11 +18,11 @@ public class TrdRegTimestampType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> EXECUTION_TIME;
-      case '2' -> TIME_IN;
-      case '3' -> TIME_OUT;
-      case '4' -> BROKER_RECEIPT;
-      case '5' -> BROKER_EXECUTION;
+      case 49 -> EXECUTION_TIME;
+      case 50 -> TIME_IN;
+      case 51 -> TIME_OUT;
+      case 52 -> BROKER_RECEIPT;
+      case 53 -> BROKER_EXECUTION;
       default -> throw new RuntimeException("value");
     };
   }

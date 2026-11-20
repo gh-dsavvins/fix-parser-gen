@@ -30,23 +30,23 @@ public class OrdType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> MARKET;
-      case '2' -> LIMIT;
-      case '3' -> STOP;
-      case '4' -> STOP_LIMIT;
-      case '6' -> WITH_OR_WITHOUT;
-      case '7' -> LIMIT_OR_BETTER;
-      case '8' -> LIMIT_WITH_OR_WITHOUT;
-      case '9' -> ON_BASIS;
-      case 'D' -> PREVIOUSLY_QUOTED;
-      case 'E' -> PREVIOUSLY_INDICATED;
-      case 'G' -> FOREX;
-      case 'I' -> FUNARI;
-      case 'J' -> MARKET_IF_TOUCHED;
-      case 'K' -> MARKET_WITH_LEFTOVER_AS_LIMIT;
-      case 'L' -> PREVIOUS_FUND_VALUATION_POINT;
-      case 'M' -> NEXT_FUND_VALUATION_POINT;
-      case 'P' -> PEGGED;
+      case 49 -> MARKET;
+      case 50 -> LIMIT;
+      case 51 -> STOP;
+      case 52 -> STOP_LIMIT;
+      case 54 -> WITH_OR_WITHOUT;
+      case 55 -> LIMIT_OR_BETTER;
+      case 56 -> LIMIT_WITH_OR_WITHOUT;
+      case 57 -> ON_BASIS;
+      case 68 -> PREVIOUSLY_QUOTED;
+      case 69 -> PREVIOUSLY_INDICATED;
+      case 71 -> FOREX;
+      case 73 -> FUNARI;
+      case 74 -> MARKET_IF_TOUCHED;
+      case 75 -> MARKET_WITH_LEFTOVER_AS_LIMIT;
+      case 76 -> PREVIOUS_FUND_VALUATION_POINT;
+      case 77 -> NEXT_FUND_VALUATION_POINT;
+      case 80 -> PEGGED;
       default -> throw new RuntimeException("value");
     };
   }

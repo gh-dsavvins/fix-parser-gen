@@ -28,25 +28,25 @@ public class PaymentMethod extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> CREST;
-        case '0' -> DIRECT_CREDIT;
-        case '1' -> CREDIT_CARD;
-        case '2' -> ACH_DEBIT;
-        case '3' -> ACH_CREDIT;
-        case '4' -> BPAY;
-        case '5' -> HIGH_VALUE_CLEARING_SYSTEM;
+        case 48 -> DIRECT_CREDIT;
+        case 49 -> CREDIT_CARD;
+        case 50 -> ACH_DEBIT;
+        case 51 -> ACH_CREDIT;
+        case 52 -> BPAY;
+        case 53 -> HIGH_VALUE_CLEARING_SYSTEM;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> NSCC;
-      case '3' -> EUROCLEAR;
-      case '4' -> CLEARSTREAM;
-      case '5' -> CHEQUE;
-      case '6' -> TELEGRAPHIC_TRANSFER;
-      case '7' -> FEDWIRE;
-      case '8' -> DEBIT_CARD;
-      case '9' -> DIRECT_DEBIT;
+      case 50 -> NSCC;
+      case 51 -> EUROCLEAR;
+      case 52 -> CLEARSTREAM;
+      case 53 -> CHEQUE;
+      case 54 -> TELEGRAPHIC_TRANSFER;
+      case 55 -> FEDWIRE;
+      case 56 -> DEBIT_CARD;
+      case 57 -> DIRECT_DEBIT;
       default -> throw new RuntimeException("value");
     };
   }

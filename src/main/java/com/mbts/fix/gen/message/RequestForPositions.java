@@ -1645,6 +1645,6 @@ public class RequestForPositions extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

@@ -32,31 +32,31 @@ public class SessionRejectReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> INVALID_TAG_NUMBER;
-      case '1' -> 
+      case 48 -> INVALID_TAG_NUMBER;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> REQUIRED_TAG_MISSING;
-        case '0' -> SENDINGTIME_ACCURACY_PROBLEM;
-        case '1' -> INVALID_MSGTYPE;
-        case '2' -> XML_VALIDATION_ERROR;
-        case '3' -> TAG_APPEARS_MORE_THAN_ONCE;
-        case '4' -> TAG_SPECIFIED_OUT_OF_REQUIRED_ORDER;
-        case '5' -> REPEATING_GROUP_FIELDS_OUT_OF_ORDER;
-        case '6' -> INCORRECT_NUMINGROUP_COUNT_FOR_REPEATING_GROUP;
-        case '7' -> NON_DATA_VALUE_INCLUDES_FIELD_DELIMITER;
+        case 48 -> SENDINGTIME_ACCURACY_PROBLEM;
+        case 49 -> INVALID_MSGTYPE;
+        case 50 -> XML_VALIDATION_ERROR;
+        case 51 -> TAG_APPEARS_MORE_THAN_ONCE;
+        case 52 -> TAG_SPECIFIED_OUT_OF_REQUIRED_ORDER;
+        case 53 -> REPEATING_GROUP_FIELDS_OUT_OF_ORDER;
+        case 54 -> INCORRECT_NUMINGROUP_COUNT_FOR_REPEATING_GROUP;
+        case 55 -> NON_DATA_VALUE_INCLUDES_FIELD_DELIMITER;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> TAG_NOT_DEFINED_FOR_THIS_MESSAGE_TYPE;
-      case '3' -> UNDEFINED_TAG;
-      case '4' -> TAG_SPECIFIED_WITHOUT_A_VALUE;
-      case '5' -> VALUE_IS_INCORRECT;
-      case '6' -> INCORRECT_DATA_FORMAT_FOR_VALUE;
-      case '7' -> DECRYPTION_PROBLEM;
-      case '8' -> SIGNATURE_PROBLEM;
-      case '9' -> 
+      case 50 -> TAG_NOT_DEFINED_FOR_THIS_MESSAGE_TYPE;
+      case 51 -> UNDEFINED_TAG;
+      case 52 -> TAG_SPECIFIED_WITHOUT_A_VALUE;
+      case 53 -> VALUE_IS_INCORRECT;
+      case 54 -> INCORRECT_DATA_FORMAT_FOR_VALUE;
+      case 55 -> DECRYPTION_PROBLEM;
+      case 56 -> SIGNATURE_PROBLEM;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> COMPID_PROBLEM;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

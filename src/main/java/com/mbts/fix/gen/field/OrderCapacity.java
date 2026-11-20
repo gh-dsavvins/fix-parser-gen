@@ -19,12 +19,12 @@ public class OrderCapacity extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> AGENCY;
-      case 'G' -> PROPRIETARY;
-      case 'I' -> INDIVIDUAL;
-      case 'P' -> PRINCIPAL;
-      case 'R' -> RISKLESS_PRINCIPAL;
-      case 'W' -> AGENT_FOR_OTHER_MEMBER;
+      case 65 -> AGENCY;
+      case 71 -> PROPRIETARY;
+      case 73 -> INDIVIDUAL;
+      case 80 -> PRINCIPAL;
+      case 82 -> RISKLESS_PRINCIPAL;
+      case 87 -> AGENT_FOR_OTHER_MEMBER;
       default -> throw new RuntimeException("value");
     };
   }

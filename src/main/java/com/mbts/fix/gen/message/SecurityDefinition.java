@@ -1575,6 +1575,6 @@ public class SecurityDefinition extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

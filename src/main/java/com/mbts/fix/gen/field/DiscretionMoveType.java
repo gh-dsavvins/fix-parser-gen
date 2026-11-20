@@ -15,8 +15,8 @@ public class DiscretionMoveType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> FLOATING;
-      case '1' -> FIXED;
+      case 48 -> FLOATING;
+      case 49 -> FIXED;
       default -> throw new RuntimeException("value");
     };
   }

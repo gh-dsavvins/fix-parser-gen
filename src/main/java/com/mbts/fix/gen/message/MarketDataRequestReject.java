@@ -401,6 +401,6 @@ public class MarketDataRequestReject extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

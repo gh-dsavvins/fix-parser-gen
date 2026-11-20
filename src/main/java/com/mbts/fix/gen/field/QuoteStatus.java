@@ -29,26 +29,26 @@ public class QuoteStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ACCEPTED;
-      case '1' -> 
+      case 48 -> ACCEPTED;
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> CANCELED_FOR_SYMBOL;
-        case '0' -> PENDING;
-        case '1' -> PASS;
-        case '2' -> LOCKED_MARKET_WARNING;
-        case '3' -> CROSS_MARKET_WARNING;
-        case '4' -> CANCELED_DUE_TO_LOCK_MARKET;
-        case '5' -> CANCELED_DUE_TO_CROSS_MARKET;
+        case 48 -> PENDING;
+        case 49 -> PASS;
+        case 50 -> LOCKED_MARKET_WARNING;
+        case 51 -> CROSS_MARKET_WARNING;
+        case 52 -> CANCELED_DUE_TO_LOCK_MARKET;
+        case 53 -> CANCELED_DUE_TO_CROSS_MARKET;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> CANCELED_FOR_SECURITY_TYPE;
-      case '3' -> CANCELED_FOR_UNDERLYING;
-      case '4' -> CANCELED_ALL;
-      case '5' -> REJECTED;
-      case '6' -> REMOVED_FROM_MARKET;
-      case '7' -> EXPIRED;
-      case '8' -> QUERY;
-      case '9' -> QUOTE_NOT_FOUND;
+      case 50 -> CANCELED_FOR_SECURITY_TYPE;
+      case 51 -> CANCELED_FOR_UNDERLYING;
+      case 52 -> CANCELED_ALL;
+      case 53 -> REJECTED;
+      case 54 -> REMOVED_FROM_MARKET;
+      case 55 -> EXPIRED;
+      case 56 -> QUERY;
+      case 57 -> QUOTE_NOT_FOUND;
       default -> throw new RuntimeException("value");
     };
   }

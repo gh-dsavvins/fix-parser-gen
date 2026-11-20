@@ -376,7 +376,7 @@ public class Logon extends AbstractMessage {
         break;
       case '7':
         fldBeg++;
-        if(bytes[fldBeg] == '8' && bytes[fldBeg++] == '9' && bytes[++fldBeg] == '=') {
+        if(bytes[fldBeg] == '8' && bytes[++fldBeg] == '9' && bytes[++fldBeg] == '=') {
           return nextExpectedMsgSeqNum.map(version, bytes, beg); //789
         }
         break;
@@ -442,6 +442,6 @@ public class Logon extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

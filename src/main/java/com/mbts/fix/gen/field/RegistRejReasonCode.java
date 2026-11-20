@@ -32,31 +32,31 @@ public class RegistRejReasonCode extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> INVALID_UNACCEPTABLE_ACCOUNT_TYPE;
-        case '0' -> INVALID_UNACCEPTABLE_INVESTOR_ID_SOURCE;
-        case '1' -> INVALID_UNACCEPTABLE_DATE_OF_BIRTH;
-        case '2' -> INVALID_UNACCEPTABLE_INVESTOR_COUNTRY_OF_RESIDENCE;
-        case '3' -> INVALID_UNACCEPTABLE_NODISTRIBINSTNS;
-        case '4' -> INVALID_UNACCEPTABLE_DISTRIB_PERCENTAGE;
-        case '5' -> INVALID_UNACCEPTABLE_DISTRIB_PAYMENT_METHOD;
-        case '6' -> INVALID_UNACCEPTABLE_CASH_DISTRIB_AGENT_ACCT_NAME;
-        case '7' -> INVALID_UNACCEPTABLE_CASH_DISTRIB_AGENT_CODE;
-        case '8' -> INVALID_UNACCEPTABLE_CASH_DISTRIB_AGENT_ACCT_NUM;
+        case 48 -> INVALID_UNACCEPTABLE_INVESTOR_ID_SOURCE;
+        case 49 -> INVALID_UNACCEPTABLE_DATE_OF_BIRTH;
+        case 50 -> INVALID_UNACCEPTABLE_INVESTOR_COUNTRY_OF_RESIDENCE;
+        case 51 -> INVALID_UNACCEPTABLE_NODISTRIBINSTNS;
+        case 52 -> INVALID_UNACCEPTABLE_DISTRIB_PERCENTAGE;
+        case 53 -> INVALID_UNACCEPTABLE_DISTRIB_PAYMENT_METHOD;
+        case 54 -> INVALID_UNACCEPTABLE_CASH_DISTRIB_AGENT_ACCT_NAME;
+        case 55 -> INVALID_UNACCEPTABLE_CASH_DISTRIB_AGENT_CODE;
+        case 56 -> INVALID_UNACCEPTABLE_CASH_DISTRIB_AGENT_ACCT_NUM;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> INVALID_UNACCEPTABLE_TAX_EXEMPT_TYPE;
-      case '3' -> INVALID_UNACCEPTABLE_OWNERSHIP_TYPE;
-      case '4' -> INVALID_UNACCEPTABLE_NO_REG_DETLS;
-      case '5' -> INVALID_UNACCEPTABLE_REG_SEQ_NO;
-      case '6' -> INVALID_UNACCEPTABLE_REG_DTLS;
-      case '7' -> INVALID_UNACCEPTABLE_MAILING_DTLS;
-      case '8' -> INVALID_UNACCEPTABLE_MAILING_INST;
-      case '9' -> 
+      case 50 -> INVALID_UNACCEPTABLE_TAX_EXEMPT_TYPE;
+      case 51 -> INVALID_UNACCEPTABLE_OWNERSHIP_TYPE;
+      case 52 -> INVALID_UNACCEPTABLE_NO_REG_DETLS;
+      case 53 -> INVALID_UNACCEPTABLE_REG_SEQ_NO;
+      case 54 -> INVALID_UNACCEPTABLE_REG_DTLS;
+      case 55 -> INVALID_UNACCEPTABLE_MAILING_DTLS;
+      case 56 -> INVALID_UNACCEPTABLE_MAILING_INST;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> INVALID_UNACCEPTABLE_INVESTOR_ID;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

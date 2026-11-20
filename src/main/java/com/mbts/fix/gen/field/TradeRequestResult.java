@@ -22,17 +22,17 @@ public class TradeRequestResult extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SUCCESSFUL;
-      case '1' -> INVALID_OR_UNKNOWN_INSTRUMENT;
-      case '2' -> INVALID_TYPE_OF_TRADE_REQUESTED;
-      case '3' -> INVALID_PARTIES;
-      case '4' -> INVALID_TRANSPORT_TYPE_REQUESTED;
-      case '5' -> INVALID_DESTINATION_REQUESTED;
-      case '8' -> TRADEREQUESTTYPE_NOT_SUPPORTED;
-      case '9' -> 
+      case 48 -> SUCCESSFUL;
+      case 49 -> INVALID_OR_UNKNOWN_INSTRUMENT;
+      case 50 -> INVALID_TYPE_OF_TRADE_REQUESTED;
+      case 51 -> INVALID_PARTIES;
+      case 52 -> INVALID_TRANSPORT_TYPE_REQUESTED;
+      case 53 -> INVALID_DESTINATION_REQUESTED;
+      case 56 -> TRADEREQUESTTYPE_NOT_SUPPORTED;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> UNAUTHORIZED_FOR_TRADE_CAPTURE_REPORT_REQUEST;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

@@ -16,9 +16,9 @@ public class PosMaintResult extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SUCCESSFUL_COMPLETION;
-      case '1' -> REJECTED;
-      case '9' -> OTHER;
+      case 48 -> SUCCESSFUL_COMPLETION;
+      case 49 -> REJECTED;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

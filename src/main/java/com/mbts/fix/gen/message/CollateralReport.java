@@ -2134,6 +2134,6 @@ public class CollateralReport extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

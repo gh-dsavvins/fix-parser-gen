@@ -20,13 +20,13 @@ public class AllocAccountType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> ACCOUNT_IS_CARRIED_ON_CUSTOMER_SIDE_OF_BOOKS;
-      case '2' -> ACCOUNT_IS_CARRIED_ON_NON_CUSTOMER_SIDE_OF_BOOKS;
-      case '3' -> HOUSE_TRADER;
-      case '4' -> FLOOR_TRADER;
-      case '6' -> ACCOUNT_IS_CARRIED_ON_NON_CUSTOMER_SIDE_OF_BOOKS_AND_IS_CROSS_MARGINED;
-      case '7' -> ACCOUNT_IS_HOUSE_TRADER_AND_IS_CROSS_MARGINED;
-      case '8' -> JOINT_BACKOFFICE_ACCOUNT;
+      case 49 -> ACCOUNT_IS_CARRIED_ON_CUSTOMER_SIDE_OF_BOOKS;
+      case 50 -> ACCOUNT_IS_CARRIED_ON_NON_CUSTOMER_SIDE_OF_BOOKS;
+      case 51 -> HOUSE_TRADER;
+      case 52 -> FLOOR_TRADER;
+      case 54 -> ACCOUNT_IS_CARRIED_ON_NON_CUSTOMER_SIDE_OF_BOOKS_AND_IS_CROSS_MARGINED;
+      case 55 -> ACCOUNT_IS_HOUSE_TRADER_AND_IS_CROSS_MARGINED;
+      case 56 -> JOINT_BACKOFFICE_ACCOUNT;
       default -> throw new RuntimeException("value");
     };
   }

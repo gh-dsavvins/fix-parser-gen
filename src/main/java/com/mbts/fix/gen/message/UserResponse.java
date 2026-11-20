@@ -371,6 +371,6 @@ public class UserResponse extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

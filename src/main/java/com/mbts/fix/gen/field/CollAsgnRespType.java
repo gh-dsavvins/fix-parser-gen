@@ -17,10 +17,10 @@ public class CollAsgnRespType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> RECEIVED;
-      case '1' -> ACCEPTED;
-      case '2' -> DECLINED;
-      case '3' -> REJECTED;
+      case 48 -> RECEIVED;
+      case 49 -> ACCEPTED;
+      case 50 -> DECLINED;
+      case 51 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

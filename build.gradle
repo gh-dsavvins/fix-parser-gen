@@ -20,6 +20,7 @@ dependencies {
   testCompileOnly("org.projectlombok:lombok:${lombok}")
   testImplementation platform("org.junit:junit-bom:${junit}")
   testImplementation("org.junit.jupiter:junit-jupiter:${jupiter}")
+  testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 test {

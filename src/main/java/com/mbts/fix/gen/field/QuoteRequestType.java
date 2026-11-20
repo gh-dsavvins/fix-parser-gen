@@ -15,8 +15,8 @@ public class QuoteRequestType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> MANUAL;
-      case '2' -> AUTOMATIC;
+      case 49 -> MANUAL;
+      case 50 -> AUTOMATIC;
       default -> throw new RuntimeException("value");
     };
   }

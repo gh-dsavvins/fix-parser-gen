@@ -23,18 +23,18 @@ public class QuoteRejectReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> UNKNOWN_SYMBOL;
-      case '2' -> EXCHANGE;
-      case '3' -> QUOTE_REQUEST_EXCEEDS_LIMIT;
-      case '4' -> TOO_LATE_TO_ENTER;
-      case '5' -> UNKNOWN_QUOTE;
-      case '6' -> DUPLICATE_QUOTE;
-      case '7' -> INVALID_BID_ASK_SPREAD;
-      case '8' -> INVALID_PRICE;
-      case '9' -> 
+      case 49 -> UNKNOWN_SYMBOL;
+      case 50 -> EXCHANGE;
+      case 51 -> QUOTE_REQUEST_EXCEEDS_LIMIT;
+      case 52 -> TOO_LATE_TO_ENTER;
+      case 53 -> UNKNOWN_QUOTE;
+      case 54 -> DUPLICATE_QUOTE;
+      case 55 -> INVALID_BID_ASK_SPREAD;
+      case 56 -> INVALID_PRICE;
+      case 57 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> NOT_AUTHORIZED_TO_QUOTE_SECURITY;
-        case '9' -> OTHER;
+        case 57 -> OTHER;
         default -> throw new RuntimeException("value");
       };
       default -> throw new RuntimeException("value");

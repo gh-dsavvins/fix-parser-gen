@@ -19,12 +19,12 @@ public class TradeReportRejectReason extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> SUCCESSFUL;
-      case '1' -> INVALID_PARTY_INFORMATION;
-      case '2' -> UNKNOWN_INSTRUMENT;
-      case '3' -> UNAUTHORIZED_TO_REPORT_TRADES;
-      case '4' -> INVALID_TRADE_TYPE;
-      case '9' -> OTHER;
+      case 48 -> SUCCESSFUL;
+      case 49 -> INVALID_PARTY_INFORMATION;
+      case 50 -> UNKNOWN_INSTRUMENT;
+      case 51 -> UNAUTHORIZED_TO_REPORT_TRADES;
+      case 52 -> INVALID_TRADE_TYPE;
+      case 57 -> OTHER;
       default -> throw new RuntimeException("value");
     };
   }

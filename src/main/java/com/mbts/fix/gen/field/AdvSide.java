@@ -17,10 +17,10 @@ public class AdvSide extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'B' -> BUY;
-      case 'S' -> SELL;
-      case 'T' -> TRADE;
-      case 'X' -> CROSS;
+      case 66 -> BUY;
+      case 83 -> SELL;
+      case 84 -> TRADE;
+      case 88 -> CROSS;
       default -> throw new RuntimeException("value");
     };
   }

@@ -15,8 +15,8 @@ public class MDUpdateType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> FULL_REFRESH;
-      case '1' -> INCREMENTAL_REFRESH;
+      case 48 -> FULL_REFRESH;
+      case 49 -> INCREMENTAL_REFRESH;
       default -> throw new RuntimeException("value");
     };
   }

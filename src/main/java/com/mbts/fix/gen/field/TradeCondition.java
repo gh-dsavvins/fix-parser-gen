@@ -30,23 +30,23 @@ public class TradeCondition extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'A' -> CASH;
-      case 'B' -> AVERAGE_PRICE_TRADE;
-      case 'C' -> CASH_TRADE;
-      case 'D' -> NEXT_DAY;
-      case 'E' -> OPENING;
-      case 'F' -> INTRADAY_TRADE_DETAIL;
-      case 'G' -> RULE_127_TRADE;
-      case 'H' -> RULE_155_TRADE;
-      case 'I' -> SOLD_LAST;
-      case 'J' -> NEXT_DAY_TRADE;
-      case 'K' -> OPENED;
-      case 'L' -> SELLER;
-      case 'M' -> SOLD;
-      case 'N' -> STOPPED_STOCK;
-      case 'P' -> IMBALANCE_MORE_BUYERS;
-      case 'Q' -> IMBALANCE_MORE_SELLERS;
-      case 'R' -> OPENING_PRICE;
+      case 65 -> CASH;
+      case 66 -> AVERAGE_PRICE_TRADE;
+      case 67 -> CASH_TRADE;
+      case 68 -> NEXT_DAY;
+      case 69 -> OPENING;
+      case 70 -> INTRADAY_TRADE_DETAIL;
+      case 71 -> RULE_127_TRADE;
+      case 72 -> RULE_155_TRADE;
+      case 73 -> SOLD_LAST;
+      case 74 -> NEXT_DAY_TRADE;
+      case 75 -> OPENED;
+      case 76 -> SELLER;
+      case 77 -> SOLD;
+      case 78 -> STOPPED_STOCK;
+      case 80 -> IMBALANCE_MORE_BUYERS;
+      case 81 -> IMBALANCE_MORE_SELLERS;
+      case 82 -> OPENING_PRICE;
       default -> throw new RuntimeException("value");
     };
   }

@@ -21,14 +21,14 @@ public class ExecPriceType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'B' -> BID_PRICE;
-      case 'C' -> CREATION_PRICE;
-      case 'D' -> CREATION_PRICE_PLUS_ADJUSTMENT;
-      case 'E' -> CREATION_PRICE_PLUS_ADJUSTMENT_AMOUNT;
-      case 'O' -> OFFER_PRICE;
-      case 'P' -> OFFER_PRICE_MINUS_ADJUSTMENT;
-      case 'Q' -> OFFER_PRICE_MINUS_ADJUSTMENT_AMOUNT;
-      case 'S' -> SINGLE_PRICE;
+      case 66 -> BID_PRICE;
+      case 67 -> CREATION_PRICE;
+      case 68 -> CREATION_PRICE_PLUS_ADJUSTMENT;
+      case 69 -> CREATION_PRICE_PLUS_ADJUSTMENT_AMOUNT;
+      case 79 -> OFFER_PRICE;
+      case 80 -> OFFER_PRICE_MINUS_ADJUSTMENT;
+      case 81 -> OFFER_PRICE_MINUS_ADJUSTMENT_AMOUNT;
+      case 83 -> SINGLE_PRICE;
       default -> throw new RuntimeException("value");
     };
   }

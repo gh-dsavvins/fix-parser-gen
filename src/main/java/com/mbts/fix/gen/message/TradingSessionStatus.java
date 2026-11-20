@@ -481,6 +481,6 @@ public class TradingSessionStatus extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

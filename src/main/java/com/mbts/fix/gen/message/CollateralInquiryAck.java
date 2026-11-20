@@ -1808,6 +1808,6 @@ public class CollateralInquiryAck extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

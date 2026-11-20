@@ -15,8 +15,8 @@ public class TrdRptStatus extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> ACCEPTED;
-      case '1' -> REJECTED;
+      case 48 -> ACCEPTED;
+      case 49 -> REJECTED;
       default -> throw new RuntimeException("value");
     };
   }

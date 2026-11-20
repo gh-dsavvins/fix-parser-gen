@@ -16,9 +16,9 @@ public class BookingUnit extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> EACH_PARTIAL_EXECUTION_IS_A_BOOKABLE_UNIT;
-      case '1' -> AGGREGATE_PARTIAL_EXECUTIONS_ON_THIS_ORDER_AND_BOOK_ONE_TRADE_PER_ORDER;
-      case '2' -> AGGREGATE_EXECUTIONS_FOR_THIS_SYMBOL_SIDE_AND_SETTLEMENT_DATE;
+      case 48 -> EACH_PARTIAL_EXECUTION_IS_A_BOOKABLE_UNIT;
+      case 49 -> AGGREGATE_PARTIAL_EXECUTIONS_ON_THIS_ORDER_AND_BOOK_ONE_TRADE_PER_ORDER;
+      case 50 -> AGGREGATE_EXECUTIONS_FOR_THIS_SYMBOL_SIDE_AND_SETTLEMENT_DATE;
       default -> throw new RuntimeException("value");
     };
   }

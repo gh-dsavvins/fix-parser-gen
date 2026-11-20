@@ -880,6 +880,6 @@ public class DerivativeSecurityListRequest extends AbstractMessage {
         }
         break;
     }
-    return unknownField(fldBeg);
+    return unknownField(beg);
   }
 }

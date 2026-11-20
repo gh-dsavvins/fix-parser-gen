@@ -17,10 +17,10 @@ public class PositionEffect extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'C' -> CLOSE;
-      case 'F' -> FIFO;
-      case 'O' -> OPEN;
-      case 'R' -> ROLLED;
+      case 67 -> CLOSE;
+      case 70 -> FIFO;
+      case 79 -> OPEN;
+      case 82 -> ROLLED;
       default -> throw new RuntimeException("value");
     };
   }

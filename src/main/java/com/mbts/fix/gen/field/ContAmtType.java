@@ -28,25 +28,25 @@ public class ContAmtType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> 
+      case 49 -> 
       switch(bytes[valBeg + 1]) {
         case '' -> COMMISSION_AMOUNT;
-        case '0' -> EXIT_CHARGE;
-        case '1' -> FUND_BASED_RENEWAL_COMMISSION;
-        case '2' -> PROJECTED_FUND_VALUE;
-        case '3' -> FUND_BASED_RENEWAL_COMMISSION_AMOUNT_13;
-        case '4' -> FUND_BASED_RENEWAL_COMMISSION_AMOUNT_14;
-        case '5' -> NET_SETTLEMENT_AMOUNT;
+        case 48 -> EXIT_CHARGE;
+        case 49 -> FUND_BASED_RENEWAL_COMMISSION;
+        case 50 -> PROJECTED_FUND_VALUE;
+        case 51 -> FUND_BASED_RENEWAL_COMMISSION_AMOUNT_13;
+        case 52 -> FUND_BASED_RENEWAL_COMMISSION_AMOUNT_14;
+        case 53 -> NET_SETTLEMENT_AMOUNT;
         default -> throw new RuntimeException("value");
       };
-      case '2' -> COMMISSION;
-      case '3' -> INITIAL_CHARGE_AMOUNT;
-      case '4' -> INITIAL_CHARGE;
-      case '5' -> DISCOUNT_AMOUNT;
-      case '6' -> DISCOUNT;
-      case '7' -> DILUTION_LEVY_AMOUNT;
-      case '8' -> DILUTION_LEVY;
-      case '9' -> EXIT_CHARGE_AMOUNT;
+      case 50 -> COMMISSION;
+      case 51 -> INITIAL_CHARGE_AMOUNT;
+      case 52 -> INITIAL_CHARGE;
+      case 53 -> DISCOUNT_AMOUNT;
+      case 54 -> DISCOUNT;
+      case 55 -> DILUTION_LEVY_AMOUNT;
+      case 56 -> DILUTION_LEVY;
+      case 57 -> EXIT_CHARGE_AMOUNT;
       default -> throw new RuntimeException("value");
     };
   }

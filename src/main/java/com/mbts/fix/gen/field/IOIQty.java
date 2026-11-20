@@ -16,9 +16,9 @@ public class IOIQty extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'L' -> LARGE;
-      case 'M' -> MEDIUM;
-      case 'S' -> SMALL;
+      case 76 -> LARGE;
+      case 77 -> MEDIUM;
+      case 83 -> SMALL;
       default -> throw new RuntimeException("value");
     };
   }

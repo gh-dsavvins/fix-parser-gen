@@ -16,9 +16,9 @@ public class GTBookingInst extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> BOOK_OUT_ALL_TRADES_ON_DAY_OF_EXECUTION;
-      case '1' -> ACCUMULATE_EXECUTIONS_UNTIL_ORDER_IS_FILLED_OR_EXPIRES;
-      case '2' -> ACCUMULATE_UNTIL_VERBALLY_NOTIFIED_OTHERWISE;
+      case 48 -> BOOK_OUT_ALL_TRADES_ON_DAY_OF_EXECUTION;
+      case 49 -> ACCUMULATE_EXECUTIONS_UNTIL_ORDER_IS_FILLED_OR_EXPIRES;
+      case 50 -> ACCUMULATE_UNTIL_VERBALLY_NOTIFIED_OTHERWISE;
       default -> throw new RuntimeException("value");
     };
   }

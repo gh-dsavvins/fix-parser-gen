@@ -18,11 +18,11 @@ public class ListExecInstType extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '1' -> IMMEDIATE;
-      case '2' -> WAIT_FOR_EXECUTE_INSTRUCTION;
-      case '3' -> EXCHANGE_SWITCH_CIV_ORDER_SELL_DRIVEN;
-      case '4' -> EXCHANGE_SWITCH_CIV_ORDER_BUY_DRIVEN_CASH_TOP_UP;
-      case '5' -> EXCHANGE_SWITCH_CIV_ORDER_BUY_DRIVEN_CASH_WITHDRAW;
+      case 49 -> IMMEDIATE;
+      case 50 -> WAIT_FOR_EXECUTE_INSTRUCTION;
+      case 51 -> EXCHANGE_SWITCH_CIV_ORDER_SELL_DRIVEN;
+      case 52 -> EXCHANGE_SWITCH_CIV_ORDER_BUY_DRIVEN_CASH_TOP_UP;
+      case 53 -> EXCHANGE_SWITCH_CIV_ORDER_BUY_DRIVEN_CASH_WITHDRAW;
       default -> throw new RuntimeException("value");
     };
   }

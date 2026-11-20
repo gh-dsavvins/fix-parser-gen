@@ -16,9 +16,9 @@ public class DayBookingInst extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> CAN_TRIGGER_BOOKING_WITHOUT_REFERENCE_TO_THE_ORDER_INITIATOR;
-      case '1' -> SPEAK_WITH_ORDER_INITIATOR_BEFORE_BOOKING;
-      case '2' -> ACCUMULATE;
+      case 48 -> CAN_TRIGGER_BOOKING_WITHOUT_REFERENCE_TO_THE_ORDER_INITIATOR;
+      case 49 -> SPEAK_WITH_ORDER_INITIATOR_BEFORE_BOOKING;
+      case 50 -> ACCUMULATE;
       default -> throw new RuntimeException("value");
     };
   }

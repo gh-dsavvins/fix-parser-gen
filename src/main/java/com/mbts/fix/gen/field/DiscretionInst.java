@@ -20,13 +20,13 @@ public class DiscretionInst extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> RELATED_TO_DISPLAYED_PRICE;
-      case '1' -> RELATED_TO_MARKET_PRICE;
-      case '2' -> RELATED_TO_PRIMARY_PRICE;
-      case '3' -> RELATED_TO_LOCAL_PRIMARY_PRICE;
-      case '4' -> RELATED_TO_MIDPOINT_PRICE;
-      case '5' -> RELATED_TO_LAST_TRADE_PRICE;
-      case '6' -> RELATED_TO_VWAP;
+      case 48 -> RELATED_TO_DISPLAYED_PRICE;
+      case 49 -> RELATED_TO_MARKET_PRICE;
+      case 50 -> RELATED_TO_PRIMARY_PRICE;
+      case 51 -> RELATED_TO_LOCAL_PRIMARY_PRICE;
+      case 52 -> RELATED_TO_MIDPOINT_PRICE;
+      case 53 -> RELATED_TO_LAST_TRADE_PRICE;
+      case 54 -> RELATED_TO_VWAP;
       default -> throw new RuntimeException("value");
     };
   }

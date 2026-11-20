@@ -16,9 +16,9 @@ public class SettlSessID extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'E' -> ELECTRONIC_TRADING_HOURS;
-      case 'I' -> INTRADAY;
-      case 'R' -> REGULAR_TRADING_HOURS;
+      case 69 -> ELECTRONIC_TRADING_HOURS;
+      case 73 -> INTRADAY;
+      case 82 -> REGULAR_TRADING_HOURS;
       default -> throw new RuntimeException("value");
     };
   }

@@ -18,11 +18,11 @@ public class CollAsgnTransType extends LongRef {
 
   public static long value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case '0' -> NEW;
-      case '1' -> REPLACE;
-      case '2' -> CANCEL;
-      case '3' -> RELEASE;
-      case '4' -> REVERSE;
+      case 48 -> NEW;
+      case 49 -> REPLACE;
+      case 50 -> CANCEL;
+      case 51 -> RELEASE;
+      case 52 -> REVERSE;
       default -> throw new RuntimeException("value");
     };
   }

@@ -17,10 +17,10 @@ public class MessageEncoding extends StringRef {
 
   public static String value(byte[] bytes, int valBeg) {
     return switch(bytes[valBeg]) {
-      case 'E' -> EUC;
-      case 'I' -> JIS;
-      case 'S' -> FOR_USING_SJIS;
-      case 'U' -> UNICODE;
+      case 69 -> EUC;
+      case 73 -> JIS;
+      case 83 -> FOR_USING_SJIS;
+      case 85 -> UNICODE;
       default -> throw new RuntimeException("value");
     };
   }
