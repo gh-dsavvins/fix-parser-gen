@@ -5,7 +5,7 @@ public class StringRefPool {
   private static final int MAX_SIZE = Byte.MAX_VALUE;
 
   private final StringRef[] pool;
-  private int pointer;
+  int pointer;  // package-private: AbstractMessage.map advances it directly
 
   public StringRefPool(AbstractMessage message) {
     this.pool = new StringRef[MAX_SIZE];

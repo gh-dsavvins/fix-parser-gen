@@ -31,7 +31,7 @@ public class FieldByFieldTest {
   private static final String SOH = "\u0001";
 
   static Stream<Object[]> messages() throws IOException {
-    String path = FieldByFieldTest.class.getClassLoader().getResource("42_test_messages_no_unknown.txt").getFile();
+    String path = FieldByFieldTest.class.getClassLoader().getResource("synthetic_messages.txt").getFile();
     List<String> lines = Files.readAllLines(Paths.get(path));
     return IntStream.range(0, lines.size()).mapToObj(i -> new Object[]{i + 1, lines.get(i).replaceAll("\\|", SOH)});
   }

@@ -174,11 +174,25 @@ public class Generator {
       genMsgFieldDeclaration(b, headerCfg.elements());
       genMsgFieldDeclaration(b, msgCfg.elements());
       genMsgFieldDeclaration(b, trailerCfg.elements());
+      List<FieldCfg> allFieldCfgs = new ArrayList<>() ;
+      msgCfg.elements().forEach(e -> {
+        switch (e) {
+          case FieldCfg f -> f.owner(null);
+          case GroupCfg g -> g.owner(null);
+          default -> {}
+        }
+      });
+      flatMap(msgCfg.elements(), allFieldCfgs);
+      flatMap(listHeader().elements(), allFieldCfgs);
+      flatMap(listTrailer().elements(), allFieldCfgs);
+      allFieldCfgs = allFieldCfgs.stream().sorted(Comparator.comparing(o -> String.valueOf(o.tag()))).collect(Collectors.toList());
+      int groupBase = genTagTable(b, allFieldCfgs);
       b.append("\n");
       b.append(T[1]).append("public ").append(className).append("() {\n");
       b.append(T[2]).append("super();\n");
       b.append(T[2]).append("beginString.set(\"").append(fixVerion).append("\");\n");
       b.append(T[2]).append("bodyLength.set(999);\n");
+      b.append(T[2]).append("tagTable(SLOT_OF_TAG, ").append(maxTag()).append(", slotFields, slotGroups, ").append(groupBase).append(");\n");
       b.append(T[1]).append("}\n\n");
       b.append(T[1]).append("@Override\n");
       b.append(T[1]).append("protected AbstractField msgType() {\n");
@@ -204,109 +218,57 @@ public class Generator {
       b.append(T[2]).append("calcAndWriteCheckSum(checkSum);\n");
       b.append(T[2]).append("return fldLim;\n");
       b.append(T[1]).append("}\n\n");
-      List<FieldCfg> allFieldCfgs = new ArrayList<>() ;
-      msgCfg.elements().forEach(e -> {
-        switch (e) {
-          case FieldCfg f -> f.owner(null);
-          case GroupCfg g -> g.owner(null);
-          default -> {}
-        }
-      });
-      flatMap(msgCfg.elements(), allFieldCfgs);
-      flatMap(listHeader().elements(), allFieldCfgs);
-      flatMap(listTrailer().elements(), allFieldCfgs);
-      allFieldCfgs = allFieldCfgs.stream().sorted(Comparator.comparing(o -> String.valueOf(o.tag()))).collect(Collectors.toList());
-      switch_each_char(b, className, allFieldCfgs); // timePerMessage:          4751.39
       b.append("}");
       writeFile(b, dirGenMessage, className);
     });
   }
 
-  private static void switch_each_char(StringBuilder b, String className, List<FieldCfg> allFieldCfgs) {
-    genFixTagSwitch(className, allFieldCfgs, b);
+  /**
+   * Emits the tag -> slot table for AbstractMessage.map: slot 0 unknown, 1..groupBase-1 plain fields,
+   * groupBase.. groups (a group field maps through its owner group). For a tag listed twice, the first in sorted
+   * order wins. Returns groupBase.
+   */
+  private static int genTagTable(StringBuilder b, List<FieldCfg> tags) {
+    List<String> slotFields = new ArrayList<>();
+    List<String> slotGroups = new ArrayList<>();
+    Map<Integer, String> owner = new LinkedHashMap<>();
+    for(FieldCfg f : tags) {
+      if(owner.containsKey(f.tag())) {
+        continue;
+      }
+      String o = f.owner() != null ? f.owner().varName() : null;
+      owner.put(f.tag(), o);
+      if(o == null) {
+        slotFields.add(f.varName());
+      } else if(!slotGroups.contains(o)) {
+        slotGroups.add(o);
+      }
+    }
+    int groupBase = slotFields.size() + 1;
+    StringBuilder pairs = new StringBuilder();
+    int fieldSlot = 0;
+    for(Map.Entry<Integer, String> e : owner.entrySet()) {
+      int slot = e.getValue() == null ? ++fieldSlot : groupBase + slotGroups.indexOf(e.getValue());
+      if(!pairs.isEmpty()) {
+        pairs.append(", ");
+      }
+      pairs.append(e.getKey()).append(", ").append(slot);
+    }
+    b.append(T[1]).append("private static final short[] SLOT_OF_TAG = slotOfTag(").append(maxTag())
+        .append(", new short[] {").append(pairs).append("});\n");
+    b.append(T[1]).append("@Getter(lombok.AccessLevel.NONE)\n");
+    b.append(T[1]).append("private final AbstractField[] slotFields = {null");
+    slotFields.forEach(v -> b.append(", ").append(v));
+    b.append("};\n");
+    b.append(T[1]).append("@Getter(lombok.AccessLevel.NONE)\n");
+    b.append(T[1]).append("private final AbstractGroup[] slotGroups = {");
+    b.append(String.join(", ", slotGroups));
+    b.append("};\n");
+    return groupBase;
   }
 
-  private static void genFixTagSwitch(String className, List<FieldCfg> tags, StringBuilder b) {
-    b.append(T[1]).append("@Override\n");
-    b.append(T[1]).append("public Field map(int fldBeg) {\n");
-    b.append(T[2]).append("int beg = fldBeg;\n");
-    printFieldSwitch(0, tags.size(), 2, 0, tags, b);
-    b.append (T[2]).append ("return unknownField(beg);\n");
-    b.append (T[1]).append ("}\n");
-  }
-
-  private static void printFieldSwitch(int beg, int end, int tab, int ix, List<FieldCfg> tags, StringBuilder b) {
-    boolean elseCase = false;
-    FieldCfg firstNodeInGroup = tags.get(beg);
-    String firstStringInGroup = String.valueOf(firstNodeInGroup.tag());
-    if(firstStringInGroup.length() == ix) {
-      beg++;
-      b.append(T[tab]).append("if(bytes[fldBeg] == '=') {\n");
-      b.append(T[tab + 1]).append("return ");
-      boolean isGroupField = firstNodeInGroup.owner() != null;
-      if(isGroupField) {
-        b.append(firstNodeInGroup.owner().varName()).append(".map(").append(firstNodeInGroup.tag()).append(", beg); //");
-      } else {
-        b.append(firstNodeInGroup.varName()).append(".map(version, bytes, beg); //");
-      }
-      b.append(firstNodeInGroup.tag()).append("\n");
-      b.append(T[tab]).append("}");
-      if(beg == end) {
-        b.append("\n");
-        b.append(T[tab]).append("break;\n");
-        return;
-      }
-      elseCase = true;
-      b.append(" else {\n");
-      tab++;
-      firstNodeInGroup = tags.get(beg);
-      firstStringInGroup = String.valueOf(firstNodeInGroup.tag());
-    }
-    int groupCount = end - beg;
-    if(groupCount == 1) {
-      b.append(T[tab]).append("if(bytes[fldBeg] == '").append(firstStringInGroup.charAt(ix++)).append("'");
-      while(ix < firstStringInGroup.length()) {
-        b.append(" && bytes[++fldBeg] == '").append(firstStringInGroup.charAt(ix)).append("'");
-        ix++;
-      }
-      b.append(" && bytes[++fldBeg] == '=') {\n");
-      b.append(T[tab + 1]).append("return ");
-      boolean isGroupField = firstNodeInGroup.owner() != null;
-      if(isGroupField) {
-        b.append(firstNodeInGroup.owner().varName()).append(".map(").append(firstNodeInGroup.tag()).append(", beg); //");
-      } else {
-        b.append(firstNodeInGroup.varName()).append(".map(version, bytes, beg); //");
-      }
-      b.append(firstNodeInGroup.tag()).append("\n");
-
-
-    } else {
-      b.append(T[tab]).append("switch(bytes[fldBeg]) {\n");
-      byte firstCharInGroup = (byte) firstStringInGroup.charAt(ix);
-      int sameCharAtIxCount = 0;
-      while(beg < end + 1) {
-        FieldCfg aNodeInGroup = beg == end ? null : tags.get(beg);
-        String aStringInGroup = beg == end ? null : String.valueOf(aNodeInGroup.tag());
-        byte aCharInGroup = beg == end ? (byte) '\u0001' : (byte) aStringInGroup.charAt(ix);
-        if(aCharInGroup == firstCharInGroup) {
-          sameCharAtIxCount++;
-          beg++;
-        } else {
-          b.append(T[tab + 1]).append("case '").append((char) firstCharInGroup).append("':\n");
-          b.append(T[tab + 2]).append("fldBeg++;\n");
-          printFieldSwitch(beg - sameCharAtIxCount, beg, tab + 2, ix + 1, tags, b);
-          firstCharInGroup = aCharInGroup;
-          sameCharAtIxCount = 0;
-        }
-      }
-    }
-    b.append(T[tab]).append("}\n");
-    if(elseCase) {
-      b.append(T[tab - 1]).append("}\n");
-    }
-    if(ix > 0) {
-      b.append(T[tab - (elseCase ? 1 : 0)]).append("break;\n");
-    }
+  private static int maxTag() {
+    return fields().values().stream().mapToInt(FieldCfg::tag).max().orElseThrow();
   }
 
   private static void flatMap(List<FieldOrGroup> elements, List<FieldCfg> allFieldCfgs) {

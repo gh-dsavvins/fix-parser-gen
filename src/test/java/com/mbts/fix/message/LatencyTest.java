@@ -42,7 +42,7 @@ public class LatencyTest {
             default -> null;
         };
 
-        String path = LatencyTest.class.getClassLoader().getResource("42_test_messages_no_unknown.txt").getFile();
+        String path = LatencyTest.class.getClassLoader().getResource("synthetic_messages.txt").getFile();
         byte[][] messages = Files.lines(Paths.get(path)).map(s -> s.replaceAll("\\|", "")).map(String::getBytes).toArray(byte[][]::new);
         byte[][] bytes = new byte[COUNT][];
         long totalBytes = 0;
